@@ -1,51 +1,127 @@
 # Rubric Studio
 
-**평가를 시작하기 전에, 기준을 설계하고 가상으로 시험하세요.**
+**평가표를 쓰기 전에, 기준의 허점을 찾아보세요.**
 
-[English](README.md) · [설치 안내](docs/install/README.md) · [첫 사용](docs/quickstart.md) · [완성 예제](examples/README.md)
+Rubric Studio는 기존 평가표의 기준과 규칙을 진단하고, 문제의 이유와 수정안을 제안하는 오픈소스 Agent Skill입니다. 면접, 사업·프로젝트, 공공 프로그램 등 여러 분야에서 평가 시행 전 기준을 설계·검토할 때 사용합니다.
 
-면접, 신규사업·프로젝트, 공공 프로그램 등 여러 분야의 평가기준을 설계·진단·시뮬레이션·개선하는 오픈소스 Agent Skill이다. 평가 시행 전의 기준 설계자를 위한 도구이며 실제 지원자·기업의 심사나 최종 선정을 수행하지 않는다.
+[English](README.md) · [사례로 보기](#평가표가-어떻게-달라지는지-보세요) · [첫 진단](#내-평가표로-시작하기) · [설치](#내-ai에서-사용하기) · [완성 예제](examples/README.md)
 
-**v0.3.0 Preview · MIT 라이선스 · 공개된 공식 문서 기반 설치 안내.** 7개 앱에 모두 가입하거나 직접 설치 시험을 마치는 것을 공개 조건으로 삼지 않는다. 각 가이드에 공식 출처·확인일과 직접 시험 미실행 상태를 표시한다. 설치 기록이 있는 것처럼 추정하지 않는다.
+**Skill v0.3.0 Preview · MIT 라이선스.** 평가 전에 기준을 검토하는 도구이며 최종 판단은 인간에게 있습니다.
 
-## 내 AI에서 시작하기
+## 이런 일을 하는 분께
 
-| 환경 | 가이드 |
-|---|---|
-| Claude Code | [설치](docs/install/claude-code.md) |
-| Codex | [설치](docs/install/codex.md) |
-| ChatGPT | [문서 첨부·데스크톱·플러그인 경로](docs/install/chatgpt.md) |
-| Gemini CLI | [설치](docs/install/gemini-cli.md) |
-| GitHub Copilot | [설치](docs/install/github-copilot.md) |
-| Cursor | [설치](docs/install/cursor.md) |
-| Windsurf / Devin Desktop | [현재·기존 경로](docs/install/windsurf.md) |
+- 면접 질문·평가표·행동 앵커를 만들거나 수정하는 담당자
+- 사업·프로젝트·공공 프로그램의 배점·증거 요건·판정 규칙을 검토하는 팀
+- 기준을 바꾸는 이유를 설명하고 동료와 일관된 평가표를 공유하려는 책임자
 
-[설치용 ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip)을 풀고 가이드에 따라 `rubric-studio/` 폴더 전체를 배치한다. ChatGPT 웹의 문서 첨부는 대체 사용 경로이며 네이티브 설치나 등록된 플러그인이 아니다. 선정한 7개는 설치 중심 범위이며 세계 사용량 순위가 아니다.
+## 어떤 문제를 살펴볼 수 있나요?
 
-## 첫 요청
+총점이 높아 핵심 항목의 부족이 가려질 수 있습니다. 증거가 없을 때의 규칙이 빠져 있으면 낮은 수행과 미관찰을 구별하기 어렵습니다. 파일럿용 기준이 전면 추진 판단에 그대로 사용될 수도 있습니다.
+
+Rubric Studio는 항목이 무엇을 측정하는지, 어떤 증거가 필요한지, 어떤 부족을 다른 고득점으로 보상할 수 있는지, 언제 판단을 보류해야 하는지를 명시하도록 돕습니다. 평가표가 없다면 [새 기준 설계](docs/quickstart.md#start-without-an-existing-rubric)부터 시작할 수도 있습니다.
+
+## 평가표가 어떻게 달라지는지 보세요
+
+**설명용 합성 예시입니다.** 축약한 평가표와 수동 설명이며 새로운 도구 실행 기록이나 실제 사람의 평가가 아닙니다.
+
+**목적:** 가상의 사업개발 담당자 면접기준 준비. **단계:** 구조화 면접. 기존 초안은 가중합 총점이 75 이상이면 추천할 수 있고, 증거가 없을 때의 규칙은 정하지 않았다고 가정합니다.
+
+| 평가 항목 | 가중치 | 고정한 합성 효용값(0–100) |
+|---|---:|---:|
+| 고객 문제 이해 | 25% | 0 |
+| 나머지 항목 합계 | 75% | 100 |
 
 ```text
-Rubric Studio로 가상의 신규사업 8주 유상 파일럿 평가기준을 설계해줘.
-수요와 경제성은 근거의 뒷받침 수준, 실행은 준비도를 측정하도록 구분해줘.
-기준일·버전·기간·단위와 적용 단계를 명시해줘.
-평가표, rubric.json, 8차원 품질 보고서를 만들고 가상 시험을 제안해줘.
-가정과 미승인 사항을 표시하고, 계산 도구가 없으면 not_run으로 남겨줘.
+이 평가표를 사용하기 전에 진단해줘. 총점에 가려지는 핵심 항목의 부족과
+증거가 없을 때의 모호함을 찾아 이유와 수정안을 제안해줘.
+가정과 인간 승인 상태를 구별해줘.
 ```
 
-각 제품의 방법으로 Skill을 먼저 선택한다. JSON을 직접 작성하지 않아도 Agent가 초안을 만들 수 있다. 파일 생성이 불가능하면 같은 이름의 인라인 결과를 받고 저장되지 않았음을 확인한다.
+예시의 총점은 `0 × 25% + 100 × 75% = 75`입니다. 총점만 보는 규칙에서는 고객 문제 이해의 효용값이 0이어도 추천 조건을 충족합니다.
 
-## 제공 범위
+| 변경 전 | 드러낼 문제 | 수정 제안 |
+|---|---|---|
+| 총점 75 이상이면 충분 | 다른 항목이 핵심 항목의 부족을 모두 보상 | 총점과 고객 문제 이해의 최소 수준을 함께 요구 |
+| 증거 부재 규칙이 없음 | 미관찰과 관찰된 낮은 수준이 섞일 수 있음 | `unknown`을 따로 기록하고 해소에 필요한 증거를 명시 |
 
-정본은 [네 Markdown 문서](skills/rubric-studio/SKILL.md)다. 배포용 라이선스는 별도 포함한다. 내장 실행기·JSON Schema·서비스·DB·MCP 서버·사용 추적은 포함하지 않는다. ChatGPT·Cursor용 marketplace 플러그인도 현재 등록되어 있지 않다.
+고객 문제 이해에 최소 75를 요구하면 이 합성 사례는 총점이 75여도 요건을 충족하지 못합니다. 최소값 75는 인간 검토가 필요한 예시 제안이며 보편적인 면접 표준이 아닙니다. 관찰이 없는 상태에 0점을 부여해서는 안 됩니다.
 
-설계·진단·가상 시험·개선·내보내기를 지원하는 지침이며, 점수와 승인·최종 판단을 구별한다. unknown/conflicting/N/A와 부정적 관찰을 섞지 않는다. AI 탐색과 계산 관측으로 실제 타당성·공정성·성과 예측력을 입증했다고 표현하지 않는다.
+[전체 면접 사례](examples/interview/scenario-brief.md)에서 [평가표](examples/interview/rubric.md), [품질 보고서](examples/interview/quality-report.md), [기록된 가상 시험](examples/interview/simulation-report.md)을 볼 수 있습니다. 이 축약 설명과 기존 실행 기록은 별개입니다.
 
-[두 사례의 기존 72개 합성 시험](examples/README.md)은 원래 로컬 실험 기록이며 7개 앱 설치 시험이 아니다. 기대값은 인간 미승인 상태이고 실행 코드는 포함하지 않는다. [호환성 근거](docs/compatibility.md)를 별도로 확인한다.
+**사업평가에도 같은 흐름을 적용합니다.** 8주 파일럿 평가표에서 수요 근거와 사업 성과가 혼동되는지, 증거 부재를 어떻게 처리하는지, 파일럿 추천을 전면 출시 판단에 이관할 수 있는지를 검토합니다. [신규사업 사례 보기](examples/new-business/scenario-brief.md).
+
+## 내 평가표로 시작하기
+
+먼저 [내 AI의 안내](#내-ai에서-사용하기)에 따라 한 번 설치하고 Skill을 선택합니다. **평가표와 목적·적용 단계**를 붙여넣거나 첨부하세요. 배점·앵커·판정 규칙이 있다면 함께 제공하고, 개인 식별정보나 기밀 사례 내용은 제거합니다.
+
+```text
+Rubric Studio로 아래 평가표를 평가 시행 전에 진단해줘.
+목적: [이 기준이 어떤 판단을 돕기 위한 것인지]
+적용 단계: [예: 구조화 면접 / 8주 파일럿]
+평가표: [기준·배점·앵커·판정 규칙을 붙여넣거나 첨부]
+
+문제와 그 영향, 수정 제안을 설명해줘. 부족한 정보와 가정을 표시하고
+필요하면 확인해줘. 원본과 승인 상태를 보존해줘.
+품질 보고서와 수정 제안의 전후 비교를 보여줘.
+실행하지 않은 계산은 not_run으로 표시해줘.
+```
+
+먼저 진단 내용을 검토합니다. 수정안과 정규화 자료는 초안이며, 없는 증거나 승인을 만들어 공백을 채우지 않습니다. [자세한 첫 사용 안내](docs/quickstart.md).
+
+평가표가 아직 없나요? 위 합성 표를 복사해 같은 요청을 보내거나 [완성 예제](examples/README.md)로 먼저 체험할 수 있습니다.
+
+## 내 AI에서 사용하기
+
+[v0.3.0 설치용 ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip)을 풀고 아래 안내 중 하나를 따르세요. 네 핵심 문서와 `LICENSE`가 든 `rubric-studio/` 폴더 전체를 유지합니다.
+
+| 환경 | 가이드 | 시작 경로 |
+|---|---|---|
+| Claude Code | [설치](docs/install/claude-code.md) | Skill 폴더 배치 |
+| Codex | [설치](docs/install/codex.md) | Skill 폴더 배치 |
+| ChatGPT | [사용](docs/install/chatgpt.md) | 네 Markdown 파일 첨부, 데스크톱 Skill·플러그인 경로는 별도 설명 |
+| Gemini CLI | [설치](docs/install/gemini-cli.md) | Skill 폴더 또는 자체 관리 명령 |
+| GitHub Copilot | [설치](docs/install/github-copilot.md) | 지원되는 Agent 환경 |
+| Cursor | [설치](docs/install/cursor.md) | Skill 폴더 배치 |
+| Windsurf / Devin Desktop | [설치](docs/install/windsurf.md) | 현재·기존 프로젝트 경로 구별 |
+
+ChatGPT 파일 첨부는 대화에 지침과 자료를 제공하는 대체 경로이며 네이티브 설치가 아닙니다. 이 저장소의 ChatGPT·Cursor용 marketplace 플러그인은 등록되어 있지 않습니다. 설치 안내는 공개된 공식 문서에 근거하며, 7개 앱에서 Rubric Studio를 직접 설치해 시험한 기록은 없습니다. [설치 근거와 확인 범위](docs/compatibility.md).
+
+## 발견에서 수정된 기준까지
+
+**진단 → 수정 제안 → 합성 사례 시험 → 인간 검토 → 내보내기.** 발견에 따라 앞 단계로 돌아가 기준을 다듬습니다.
+
+하나의 Skill 안에서 다섯 모드를 사용합니다. 모드명은 요청에 적으며 별도로 설치되는 슬래시 명령이 아닙니다.
+
+| 모드 | 사용할 때 | 받는 결과 |
+|---|---|---|
+| `audit` 진단 | 기존 기준 검토 | 8차원 품질 보고서, 근거·문제·수정 제안, 필요한 경우 정규화 초안 |
+| `improve` 개선 | 발견한 문제 반영 | 새 버전의 기준 초안과 변경 전후 설명 |
+| `simulate` 가상 시험 | 합성 입력으로 규칙 동작 검토 | 시험 사례와 실제 실행·잠정 관측·미실행을 구별한 보고서 |
+| `design` 설계 | 평가표 없이 시작 | 기준·증거·앵커·배점·규칙 제안 |
+| `export` 내보내기 | 기준 공유 | 같은 규칙을 담은 `rubric.json`과 사람용 평가표, 승인 상태와 한계 |
+
+각 파일의 생성 조건은 [출력 계약과 지침](skills/rubric-studio/SKILL.md)을 따릅니다. 파일 생성이 불가능한 환경은 같은 이름의 인라인 결과를 제공하고 저장되지 않았음을 알립니다.
+
+## 확인한 근거와 한계
+
+- 평가 시행 전 기준 설계용이며 실제 지원자·기업 심사와 최종 선정을 수행하는 흐름은 제외합니다. 가상 시험은 합성 사례로 진행하고 실제 승인과 최종 판단은 인간에게 둡니다.
+- [기존 두 사례의 72개 합성 시험](examples/README.md)은 원래 로컬 실험 기록이며 인간 승인 판정은 0개입니다. 실제 타당성·공정성·인간 평가자 간 신뢰도를 입증한 결과가 아닙니다.
+- 내장 실행기와 JSON Schema는 없습니다. 계산은 사용 가능한 도구에 의존하며 도구가 없으면 `not_run`, 수동 설명은 별도로 표시합니다.
+- 규범 정본은 현재 한국어이며 안정된 English identifier를 사용합니다. 영문 시작 안내는 명세 전체 번역이 아닙니다. AI 제공자의 권한과 데이터 처리 설정은 그대로 적용됩니다.
+
+## 더 알아보기
+
+| 필요한 내용 | 문서 |
+|---|---|
+| 첫 사용·다른 사례·새 기준 설계 | [시작 안내](docs/quickstart.md) |
+| 전체 합성 입력과 산출물 | [면접·신규사업 예제](examples/README.md) |
+| 데이터 필드와 계산 의미 | [Specification](skills/rubric-studio/references/specification.md) |
+| 8개 품질 차원과 주장 범위 | [Quality Framework](skills/rubric-studio/references/quality-framework.md) |
+| 시험 설계와 실행 기록 | [Testing Methodology](skills/rubric-studio/references/testing-methodology.md) |
+| 설치 근거 또는 설치 문제 | [호환성](docs/compatibility.md) · [문제 해결](docs/troubleshooting.md) · [공식 출처](docs/sources.md) |
 
 ## 오픈소스 사용과 기여
 
-저장소의 원본 지침·문서·합성 예제는 [MIT 라이선스](LICENSE)로 제공한다. 재배포 시 라이선스 고지를 유지한다. 실제 자료를 공개 이슈에 올리지 말고 합성 재현 입력으로 [기여](CONTRIBUTING.md)한다. 본인이 이미 사용하는 앱의 사용 기록만 제보해도 된다.
+저장소의 원본 지침·문서·합성 예제는 [MIT 라이선스](LICENSE)로 제공합니다. 재배포 시 라이선스 고지를 유지하세요. [문서 수정이나 이미 사용하는 앱의 관측 기록](CONTRIBUTING.md)을 기여할 수 있으며 다른 앱의 구독을 구매할 필요는 없습니다. [이슈](https://github.com/Ustay-coder/rubric-studio/issues)에는 최소한의 합성 재현 자료를 올려주세요.
 
-로컬 Skill 설치와 AI 제공자의 데이터 처리 정책은 별개다. 도구 권한을 설치 과정에서 임의로 완화하지 않는다.
-
-[변경 이력](CHANGELOG.md) · [공식 출처](docs/sources.md) · [문제 해결](docs/troubleshooting.md)
+[변경 이력](CHANGELOG.md) · [릴리스](https://github.com/Ustay-coder/rubric-studio/releases)

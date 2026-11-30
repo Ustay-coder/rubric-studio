@@ -1,63 +1,99 @@
 # Quickstart / 첫 사용
 
-Choose your [installation guide](install/README.md), then explicitly select Rubric Studio using that product's invocation mechanism. You do not need to write evaluation JSON yourself.
+Begin with an existing rubric, its purpose, and the stage where it will be used. Rubric Studio's default introduction is an audit of criteria before evaluation. You can also use a synthetic example or design from scratch.
 
-## Start with five facts
+## Install and select the Skill
 
-```text
-Mode: design + audit
-Purpose: what decision should this rubric help its designer prepare for?
-Subject unit: a synthetic interview response or a fictional project proposal
-Stage and evidence cutoff: which stage and which date?
-Allowed use: what may this advisory result inform, and where must it not transfer?
-```
+Follow [your installation guide](install/README.md), then explicitly select Rubric Studio using that product's invocation mechanism. The five mode names are not separate installed commands. In ChatGPT's document-attachment fallback, attach `SKILL.md` and the three reference Markdown files and ask it to follow them for this task.
 
-Ask the agent to mark assumptions and unresolved questions. Weights, gates, thresholds, applicability decisions, and test expectations remain proposals until the appropriate human review occurs.
+## Audit your rubric
 
-## Interview example
+Provide the criteria and any weights, anchors, evidence requirements, and decision rules you have. Add the purpose and stage in one or two lines. Remove personal or confidential case data; this workflow reviews criteria, not real candidates or companies.
 
 ```text
-Use Rubric Studio to design a structured interview rubric for a fictional business-development role.
-Make customer understanding and execution non-compensable core criteria.
-Connect questions, neutral follow-ups, minimum records, and behavior anchors.
-Produce rubric.json, a human-readable rubric, and an eight-dimension quality report.
-Design the criteria before evaluation; do not score real candidates.
-Keep assumptions and approvals explicit. Report unexecuted calculations as not_run.
+Use Rubric Studio to audit this rubric before evaluation.
+Purpose: [what decision the criteria are intended to inform]
+Stage: [for example, structured interview or eight-week pilot]
+Rubric: [paste or attach criteria, weights, anchors, and decision rules]
+
+Explain issues, evidence locations, their impact, and proposed revisions.
+Include all eight quality dimensions, marking unreviewed or unsupported claims.
+Keep the original and human approval states intact. Ask when needed and mark
+missing information or assumptions. Do not invent evidence, dates, or approvals.
+Provide a quality report and a before/after view of proposed changes.
+Label unexecuted calculations not_run.
 ```
 
-## New-business example
+Purpose and stage let the audit start; they do not make an incomplete rubric executable. Evidence cutoff, units, observation protocols, applicability authority, and other gaps may still require clarification. If normalization is useful, preserve the original and produce a versioned draft without concealing missing fields. Exported JSON is not a validated executable specification merely because it parses.
+
+Review the report before adopting a revision. Weights, gates, thresholds, applicability choices, and test expectations are design decisions requiring the relevant human review.
+
+## Try the synthetic interview example first
+
+This abbreviated example is for criteria design only. Fixed utilities illustrate a rule problem; they were not inferred from a person's answers.
+
+```text
+Purpose: prepare criteria for a fictional business-development interview.
+Stage: structured interview.
+Draft rule: a weighted total of at least 75 permits a recommendation.
+Customer understanding: 25% weight; fixed synthetic utility 0/100.
+Other criteria, combined: 75% weight; fixed synthetic utility 100/100.
+Missing-evidence policy: unspecified.
+
+Audit the rule. Explain whether the total can hide a weak core criterion and
+propose a way to distinguish no observation from an observed low level.
+Keep revisions as proposals and label any calculation execution accurately.
+```
+
+Use this with the audit request above. The illustrative weighted total is 75. A core minimum can change whether the synthetic scenario meets the criteria without changing its total; its exact value needs a stated rationale and human review. Missing evidence must not be scored as zero. This excerpt is not a complete v0.3 specification, a tool-run record, or an approved rubric.
+
+For complete existing records, see the [interview case](../examples/interview/scenario-brief.md) and [all example outputs](../examples/README.md).
+
+## Apply the same workflow to business criteria
+
+Provide a fictional eight-week pilot rubric, its purpose, and stage. Ask the audit to examine demand/economic evidence support, delivery readiness, missing evidence, cutoff/version/period/unit context, and prior N/A authority. Keep a pilot recommendation distinct from full-launch approval or a prediction of success. [Complete new-business case](../examples/new-business/scenario-brief.md).
+
+## Revise and simulate
+
+After reviewing the findings, ask for `improve` to create a new draft version with a before/after explanation. Keep approved rules and expectations unchanged until the appropriate approval occurs.
+
+```text
+Propose a revised draft addressing the agreed findings and explain each change.
+Create fixed synthetic inputs and proposed expected behavior before executing.
+Include boundaries, unknown/conflicting evidence, unconfirmed N/A, hard gates,
+superseded evidence, and a mismatched stage when applicable.
+Use available tools only. Record inputs, tools, and observed results.
+If calculation tools are unavailable, use not_run and label manual walkthroughs separately.
+Add tests.json and simulation-report.md. Do not count pending expectations as approved passes.
+```
+
+## Start without an existing rubric
+
+Use `design` to propose a rubric. Start with purpose, subject unit, stage, known evidence cutoff, and allowed uses. Leave unknown details explicit.
 
 ```text
 Use Rubric Studio to design a rubric for a fictional eight-week paid pilot.
 Measure evidence support for demand/economics and readiness for delivery.
-Declare evidence cutoff, version, scope, period, unit, and prior N/A authority.
-A pilot recommendation must not mean full-launch approval or prediction of success.
+Propose criteria, evidence requirements, anchors, weights, constraints, and rules.
+Declare known cutoff, version, scope, period, unit, and prior N/A authority.
+Keep unknown facts unresolved, invented figures synthetic, and approvals pending.
 Produce rubric.json, a readable rubric, and an eight-dimension quality report.
-Keep invented figures labeled synthetic and leave human approvals pending.
 ```
 
-## Add simulation
+## 한국어 첫 요청
 
 ```text
-Create fixed synthetic inputs and proposed expected behavior before executing.
-Include boundaries, unknown/conflicting evidence, unconfirmed N/A, hard gates,
-superseded evidence, and a mismatched stage.
-Use available tools only. Record actual inputs, tools, and observed results;
-if calculation tools are unavailable, use not_run and label manual walkthroughs separately.
-Add tests.json and simulation-report.md. Do not count pending expectations as approved passes.
+Rubric Studio로 아래 평가표를 평가 시행 전에 진단해줘.
+목적: [이 기준이 어떤 판단을 돕기 위한 것인지]
+적용 단계: [예: 구조화 면접 / 8주 파일럿]
+평가표: [기준·배점·앵커·판정 규칙을 붙여넣거나 첨부]
+
+문제의 근거 위치와 영향, 수정 제안을 설명해줘.
+8개 품질 차원을 모두 표시하되 미검토·실증 부족을 구별해줘.
+원본과 인간 승인 상태를 보존하고, 부족한 정보와 가정을 표시해줘.
+없는 증거·날짜·승인을 만들지 말고 필요한 경우 확인해줘.
+품질 보고서와 수정 제안의 전후 비교를 보여줘.
+실행하지 않은 계산은 not_run으로 표시해줘.
 ```
 
-## 한국어 시작 예시
-
-```text
-Rubric Studio로 가상의 신규사업 8주 유상 파일럿 평가기준을 설계해줘.
-수요와 경제성은 근거의 뒷받침 수준, 실행은 준비도를 측정하도록 구분해줘.
-자료의 기준일·버전·기간·단위를 연결하고 N/A 결정의 사전 근거를 요구해줘.
-파일럿 추천은 전면 출시 승인이나 사업 성공 예측을 뜻하지 않아.
-평가표, rubric.json, 8차원 품질 보고서를 만들고 가상 시험 계획을 제안해줘.
-가정과 미승인 사항을 표시하고, 계산 도구가 없으면 not_run으로 남겨줘.
-```
-
-Save outputs only in a user-authorized location. If file creation is unavailable, provide clearly named inline outputs and disclose that files were not saved. Read the applicable references before claiming adherence to v0.3.
-
-See complete synthetic outputs in [examples](../examples/README.md).
+Save outputs only in a user-authorized location. If file creation is unavailable, provide named inline outputs and disclose that files were not saved. Read the applicable references before claiming adherence to v0.3. See the [output contract](../skills/rubric-studio/SKILL.md).
