@@ -16,6 +16,6 @@ Use synthetic inputs only. Do not submit real applications, personal data, crede
 
 ## Workflow
 
-Open an [issue](https://github.com/Ustay-coder/rubric-studio/issues) or a focused pull request. Keep scope small, link the source or synthetic reproduction, and explain what was actually checked. Do not claim an existing test runtime or JSON Schema is bundled: neither is in this release.
+Open an [issue](https://github.com/Ustay-coder/rubric-studio/issues) or a focused pull request. Keep scope small, link the source or synthetic reproduction, and explain what was actually checked. Installation helpers and their filesystem tests live in the repository; the Skill has no bundled rubric-calculation runtime or JSON Schema. For setup changes, run `python3 -m unittest discover -s tests -p test_install.py -v` in temporary project directories, without changing personal skill installations.
 
 한국어 기여도 환영한다. 규범 정본은 현재 한국어이며 안정된 English identifier를 유지한다. 번역 변경과 규칙 의미 변경을 구별한다. 의미가 바뀌는 수정은 기준·예제·기대값의 영향을 함께 기록한다.

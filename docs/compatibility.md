@@ -12,6 +12,12 @@ Documentation checked: 2026-11-30. These are **documentation-based installation 
 | Cursor | Yes; folder and plugin import distinguished | Not run | [Guide](install/cursor.md) |
 | Windsurf / Devin Desktop | Current documentation and legacy workspace path reviewed | Not run | [Guide](install/windsurf.md) |
 
+## Repository setup verification
+
+The repository now includes `setup`, `setup.ps1`, and `scripts/install.py`. Six native destination mappings and copy/update/protection behavior are tested in isolated temporary directories. This verifies file setup mechanics, not a signed-in agent's discovery or rubric workflow. Personal skill directories on the user's machine were not changed during these tests. The PowerShell wrapper has not been executed in this verification environment.
+
+The existing direct-trial table remains unchanged. ChatGPT setup is instruction-only. See [setup details](install/setup.md).
+
 ## What the public records establish
 
 Vendor documentation supports the documented package format, locations, and invocation mechanisms. Applying those mechanisms to this repository is a documented installation procedure; it does not establish successful Rubric Studio behavior in every product/version. No third-party Rubric Studio installation report is cited in this release.

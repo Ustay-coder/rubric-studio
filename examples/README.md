@@ -1,4 +1,4 @@
-# Synthetic examples / 합성 사례
+# Synthetic examples
 
 These records were created while developing v0.3. All people, projects, inputs, dates, authorities, and documents are synthetic design fixtures. The intended user is the designer of evaluation criteria before evaluation.
 

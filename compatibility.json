@@ -139,5 +139,15 @@
     "third_party_rubric_studio_install_reports": "none_cited",
     "direct_rubric_studio_cross_app_trials": "not_run"
   },
-  "plugins_published": false
+  "plugins_published": false,
+  "installer_verification": {
+    "available": true,
+    "native_destination_mappings": 6,
+    "local_tests": 16,
+    "environment": "Darwin",
+    "python": "3.14.5",
+    "scope": "isolated filesystem operations only",
+    "ai_app_discovery_tested": false,
+    "powershell_wrapper": "not_run"
+  }
 }

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd "$(dirname "$0")" && pwd)
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$root/scripts/install.py" "$@"
+fi
+printf '%s\n' 'Rubric Studio setup requires Python 3.10+. Install Python, then rerun ./setup.' >&2
+exit 1

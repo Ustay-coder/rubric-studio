@@ -1,4 +1,4 @@
-# Quickstart / 첫 사용
+# Quickstart
 
 Begin with an existing rubric, its purpose, and the stage where it will be used. Rubric Studio's default introduction is an audit of criteria before evaluation. You can also use a synthetic example or design from scratch.
 
@@ -78,22 +78,6 @@ Propose criteria, evidence requirements, anchors, weights, constraints, and rule
 Declare known cutoff, version, scope, period, unit, and prior N/A authority.
 Keep unknown facts unresolved, invented figures synthetic, and approvals pending.
 Produce rubric.json, a readable rubric, and an eight-dimension quality report.
-```
-
-## 한국어 첫 요청
-
-```text
-Rubric Studio로 아래 평가표를 평가 시행 전에 진단해줘.
-목적: [이 기준이 어떤 판단을 돕기 위한 것인지]
-적용 단계: [예: 구조화 면접 / 8주 파일럿]
-평가표: [기준·배점·앵커·판정 규칙을 붙여넣거나 첨부]
-
-문제의 근거 위치와 영향, 수정 제안을 설명해줘.
-8개 품질 차원을 모두 표시하되 미검토·실증 부족을 구별해줘.
-원본과 인간 승인 상태를 보존하고, 부족한 정보와 가정을 표시해줘.
-없는 증거·날짜·승인을 만들지 말고 필요한 경우 확인해줘.
-품질 보고서와 수정 제안의 전후 비교를 보여줘.
-실행하지 않은 계산은 not_run으로 표시해줘.
 ```
 
 Save outputs only in a user-authorized location. If file creation is unavailable, provide named inline outputs and disclose that files were not saved. Read the applicable references before claiming adherence to v0.3. See the [output contract](../skills/rubric-studio/SKILL.md).

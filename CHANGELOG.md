@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Make repository READMEs English-only and remove the separate Korean root README.
+- Adopt a Quick start / Install / machine setup / optional project setup / other agents flow, with an agent-paste installation request.
+- Add executable setup entry points, six explicit native destinations, read-only status, and local installation receipts. ChatGPT remains instruction-only.
+- Test isolated copy/update/protection behavior; keep application discovery and workflow trials separate.
+
 - Reorganize English/Korean READMEs around auditing an existing rubric, with a synthetic interview before/after illustration and a short business example.
 - Align the quickstart with rubric + purpose + stage as the default input; retain example-first and design-from-scratch routes.
 - Preserve the v0.3 methodology, original trial records, installation guides, and existing release assets.
