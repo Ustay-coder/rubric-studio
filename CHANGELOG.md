@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.3.0 — 2026-11-30 — Open-source Preview
+
+- Publish the four v0.3 methodology documents as the canonical Agent Skill, preserving their content.
+- Add MIT licensing, English/Korean onboarding, seven documentation-based installation guides, source records, and contribution routes.
+- Include existing interview and new-business synthetic outputs and execution records. Direct seven-app installation trials are not claimed or required for this release.
+- No bundled calculation runtime, JSON Schema, service, database, or marketplace plugin is introduced.
+
+### Methodology changes carried by v0.3
+
+- Explicit evidence cutoff, version status, scope, period, and unit context.
+- Distinct capability / evidence_support / readiness / outcome measurement targets and interpretation limits.
+- Stage boundaries and prior applicability authority; no retroactive approval of missing N/A records.
+
+## Earlier development drafts
+
+v0.2 clarified compensation guards, partial observation versus missing evidence, and gate scope/reason/next action. v0.1 established the four-document methodology. Those development drafts were not previous public GitHub releases in this repository.

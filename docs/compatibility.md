@@ -1,0 +1,33 @@
+# Compatibility and evidence / 호환성과 근거
+
+Documentation checked: 2026-11-30. These are **documentation-based installation guides**, not a claim of successful installation across seven apps. You do not need seven subscriptions to use or contribute to this repository.
+
+| Environment | Public official mechanism reviewed | Rubric Studio direct trial | Guide |
+|---|---|---|---|
+| Claude Code | Yes | Not run | [Guide](install/claude-code.md) |
+| Codex | Yes | Not run | [Guide](install/codex.md) |
+| ChatGPT | Yes; local skills, plugins, and attachments distinguished | Not run | [Guide](install/chatgpt.md) |
+| Gemini CLI | Yes | Not run | [Guide](install/gemini-cli.md) |
+| GitHub Copilot | Yes | Not run | [Guide](install/github-copilot.md) |
+| Cursor | Yes; folder and plugin import distinguished | Not run | [Guide](install/cursor.md) |
+| Windsurf / Devin Desktop | Current documentation and legacy workspace path reviewed | Not run | [Guide](install/windsurf.md) |
+
+## What the public records establish
+
+Vendor documentation supports the documented package format, locations, and invocation mechanisms. Applying those mechanisms to this repository is a documented installation procedure; it does not establish successful Rubric Studio behavior in every product/version. No third-party Rubric Studio installation report is cited in this release.
+
+Each guide links its official source and records the review date. The seven environments were selected for installation coverage, not as a global usage ranking or seven different model providers. A model name and a host application's skill support are different things.
+
+공식 문서를 근거로 설치·사용법을 공개한다. 7개 앱의 직접 가입·설치 시험을 릴리스 선행조건으로 요구하지 않는다. 공식 기능 확인, Rubric Studio 직접 사용 관측, 타인의 사용 보고를 구별한다. 특정 앱에서 성공했다는 공개 기록이 없는 경우 그 빈칸을 추정으로 채우지 않는다.
+
+## Optional community observations
+
+Users may submit a synthetic installation report for an app they already use. Record app/version, OS, surface, Skill version, actual installed path, invocation, reference-file access, available tools, and observed outputs. Unknown model/version values stay null. Link evidence that can be published safely. No subscription purchase, confidential input, or real candidate/company data is requested.
+
+An installation report can support discovery and workflow observations for that exact environment. It does not certify evaluation validity, fairness, or future compatibility. Do not merge a report into the documentation-only category without preserving its source and date.
+
+## Existing case-study records
+
+The [example records](../examples/README.md) contain 72 synthetic cases executed in the original local trial: 70 deterministic provisional observations and two single-agent exploratory reviews. They are not seven-app installation trials, independent human-approved test passes, or empirical validation. The runtime used for those recorded calculations is not bundled.
+
+Machine-readable evidence status: [compatibility.json](../compatibility.json).

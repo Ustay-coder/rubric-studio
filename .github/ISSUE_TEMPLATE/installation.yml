@@ -1,0 +1,29 @@
+name: Installation or documentation / 설치·문서
+description: Report a documented procedure or an observation from an app you use.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Do not post personal data, confidential documents, or credentials.
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence type / 근거 종류
+      options:
+        - Official documentation only / 공식 문서만 확인
+        - Actually tried in my app / 내 앱에서 직접 시도
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: App, version, OS, Skill version, and scope / 환경
+      description: Unknown values can be left unknown. No purchase or new subscription is required.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Source or synthetic reproduction / 출처 또는 합성 재현
+      description: Include the official URL/date, or the actual path, action, expected behavior, and observation.
+    validations:
+      required: true

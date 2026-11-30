@@ -1,0 +1,20 @@
+name: Rubric semantics or improvement / 기준 의미·개선
+description: Suggest a focused change using a synthetic example.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and affected document/version / 문제와 문서·버전
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic input, expected behavior, and observed behavior / 합성 사례
+      description: Separate proposed expectations, approved expectations, actual runs, and not_run.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change and affected rules / 제안과 영향 범위

@@ -1,0 +1,14 @@
+{
+  "release": "0.3.0",
+  "license": "MIT",
+  "canonical_documents": "skills/rubric-studio",
+  "methodology_content_changed_for_publication": false,
+  "original_v03_documents_sha256": {
+    "SKILL.md": "d1fbb7dffc18a4deb1451ceb11e151b1a530dce45f1f4584c0536a27baeb3a2a",
+    "references/testing-methodology.md": "bab122d90429a9db0dde465493035de936070dc73e97e2c92d1e20846d78ff07",
+    "references/specification.md": "b6e2e3c1cdbb615f016e8f825619fedc67a0a43666b7d16761f673a2501932e3",
+    "references/quality-framework.md": "414853ff9439820dbcd99cf30d8d57513df78b37d650d2df16e6515ab13cccaf"
+  },
+  "example_origin": "Existing v0.3 synthetic design trial; not seven-app installation trials",
+  "calculation_runtime_bundled": false
+}

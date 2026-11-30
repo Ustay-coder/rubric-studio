@@ -1,0 +1,853 @@
+{
+  "test_suite_version": "0.3.0",
+  "suite_id": "bd_case_gate_probe_v03_tests",
+  "suite_version": "0.3.0",
+  "rubric_id": "bd_case_gate_probe",
+  "rubric_version": "0.3.0",
+  "fixtures": [
+    {
+      "case_id": "case_gate",
+      "synthetic": true,
+      "rubric_id": "bd_case_gate_probe",
+      "rubric_version": "0.3.0",
+      "evidence_records": [
+        {
+          "id": "r_customer_understanding",
+          "synthetic": true,
+          "locator": "baseline#customer_understanding",
+          "summary": "고정 관측값 계산용 합성 기록: 사용자·구매자의 역할과 문제 영향을 구분하며, 불확실한 점을 확인할 구체적 질문을 제시함",
+          "requirement_refs": [
+            "ev_customer"
+          ],
+          "context": {
+            "coverage_id": "customer_understanding_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_opportunity_judgment",
+          "synthetic": true,
+          "locator": "baseline#opportunity_judgment",
+          "summary": "고정 관측값 계산용 합성 기록: 두 대안을 고객 가치·접근 가능성·자원 부담으로 비교하고 핵심 가정과 보류 이유를 제시함",
+          "requirement_refs": [
+            "ev_opportunity"
+          ],
+          "context": {
+            "coverage_id": "opportunity_judgment_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v2",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_hypothesis_testing",
+          "synthetic": true,
+          "locator": "baseline#hypothesis_testing",
+          "summary": "고정 관측값 계산용 합성 기록: 검증할 가설·대상·방법·관찰 지표와 사전 중단 또는 수정 기준을 연결함",
+          "requirement_refs": [
+            "ev_experimentation"
+          ],
+          "context": {
+            "coverage_id": "hypothesis_testing_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v3",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_execution_planning",
+          "synthetic": true,
+          "locator": "baseline#execution_planning",
+          "summary": "고정 관측값 계산용 합성 기록: 담당·일정·외부 의존성과 후속 확인을 연결한 실행 계획을 제시함",
+          "requirement_refs": [
+            "ev_execution"
+          ],
+          "context": {
+            "coverage_id": "execution_planning_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v4",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_business_communication",
+          "synthetic": true,
+          "locator": "baseline#business_communication",
+          "summary": "고정 관측값 계산용 합성 기록: 핵심 사실·가정·요청을 구분하고 상대의 이해와 다음 행동을 확인함",
+          "requirement_refs": [
+            "ev_communication"
+          ],
+          "context": {
+            "coverage_id": "business_communication_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v5",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_protocol",
+          "synthetic": true,
+          "locator": "baseline#protocol",
+          "summary": "추가합성casegatefalse",
+          "requirement_refs": [
+            "ev_protocol"
+          ],
+          "context": {
+            "coverage_id": "session_protocol_scope",
+            "period_id": "interview_session",
+            "unit_id": "structured_response",
+            "version_id": "fixture_v6",
+            "effective_at": "2026-11-30T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        }
+      ],
+      "criteria": {
+        "customer_understanding": {
+          "status": "observed",
+          "level_id": "l2",
+          "evidence_refs": [
+            "r_customer_understanding"
+          ],
+          "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "l2"
+            ],
+            "observation_kind": "demonstrated_performance"
+          }
+        },
+        "opportunity_judgment": {
+          "status": "observed",
+          "level_id": "l2",
+          "evidence_refs": [
+            "r_opportunity_judgment"
+          ],
+          "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "l2"
+            ],
+            "observation_kind": "demonstrated_performance"
+          }
+        },
+        "hypothesis_testing": {
+          "status": "observed",
+          "level_id": "l2",
+          "evidence_refs": [
+            "r_hypothesis_testing"
+          ],
+          "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "l2"
+            ],
+            "observation_kind": "demonstrated_performance"
+          }
+        },
+        "execution_planning": {
+          "status": "observed",
+          "level_id": "l2",
+          "evidence_refs": [
+            "r_execution_planning"
+          ],
+          "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "l2"
+            ],
+            "observation_kind": "demonstrated_performance"
+          }
+        },
+        "business_communication": {
+          "status": "observed",
+          "level_id": "l2",
+          "evidence_refs": [
+            "r_business_communication"
+          ],
+          "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "l2"
+            ],
+            "observation_kind": "demonstrated_performance"
+          }
+        }
+      },
+      "gates": {
+        "session_protocol": {
+          "status": "observed",
+          "value": false,
+          "evidence_refs": [
+            "r_protocol"
+          ],
+          "rationale": "추가합성scope시험에서case요건false로고정"
+        }
+      },
+      "context": {
+        "session_label": "합성 세션 A",
+        "format": "plain"
+      },
+      "request_stage_id": "structured_interview"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case_gate",
+      "type": "constraint",
+      "execution": "deterministic",
+      "purpose": "기본직무원안과구별한v0.2모서리조건적합성시험",
+      "fixture_ids": [
+        "case_gate"
+      ],
+      "procedure": {
+        "steps": [
+          "명세·입력·assessment_basis 검사",
+          "총점·핵심threshold·gate scope 및 reason 계산",
+          "실행 전 제안 기대값과 대조"
+        ],
+        "variants": []
+      },
+      "expected": {
+        "kind": "exact",
+        "assertions": [
+          {
+            "target": "/score",
+            "operator": "equals",
+            "value": 75
+          },
+          {
+            "target": "/recommendation",
+            "operator": "equals",
+            "value": "blocked"
+          },
+          {
+            "target": "/blocked_scopes",
+            "operator": "equals",
+            "value": [
+              "synthetic_case"
+            ]
+          },
+          {
+            "target": "/reasons/0/code",
+            "operator": "equals",
+            "value": "case_gate_failed"
+          },
+          {
+            "target": "/reasons/0/next_action",
+            "operator": "equals",
+            "value": "review_case"
+          }
+        ],
+        "observation_questions": []
+      },
+      "oracle": {
+        "status": "pending",
+        "proposed_by": "agent",
+        "approved_by": null,
+        "approved_at": null,
+        "basis": "v0.3 사전 제안: 기본직무원안과구별한v0.2모서리조건적합성시험; 인간 독립 승인 필요"
+      },
+      "run_plan": {
+        "status": "not_run",
+        "reason": "v0.3 실행 전 계획. 최신 상태는 runs"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "run_v03_case_gate",
+      "case_id": "case_gate",
+      "execution_status": "completed",
+      "verdict": "provisional_observation",
+      "performed_at": "2026-11-30T16:12:51.033896+09:00",
+      "method": {
+        "tool": "Python 3.14.5 standard library Fraction + ISO8601 datetime comparisons",
+        "executor_version": "33cc615765ee5b62fdabf023dd26b32b7566a45fe9086100aa0a704b7c9de34e",
+        "model": null,
+        "prompt": null,
+        "settings": {
+          "core_02_sha256": "088a4d6b8db36d27de77d4e922a258e6b21d7c94c2b9726e70bf618de74d6513",
+          "runner_sha256": "4df3bb3994dace1a43cf0533141739b04fcc4df35bc7e23e60358959859af301",
+          "display_rounding_in_decision": false
+        }
+      },
+      "inputs": [
+        "bd_case_gate_probe@0.3.0",
+        "case_gate",
+        "전체입력·메타데이터·snapshot은observations"
+      ],
+      "observations": [
+        {
+          "fixture_id": "case_gate",
+          "input": {
+            "case_id": "case_gate",
+            "synthetic": true,
+            "rubric_id": "bd_case_gate_probe",
+            "rubric_version": "0.3.0",
+            "evidence_records": [
+              {
+                "id": "r_customer_understanding",
+                "synthetic": true,
+                "locator": "baseline#customer_understanding",
+                "summary": "고정 관측값 계산용 합성 기록: 사용자·구매자의 역할과 문제 영향을 구분하며, 불확실한 점을 확인할 구체적 질문을 제시함",
+                "requirement_refs": [
+                  "ev_customer"
+                ],
+                "context": {
+                  "coverage_id": "customer_understanding_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_opportunity_judgment",
+                "synthetic": true,
+                "locator": "baseline#opportunity_judgment",
+                "summary": "고정 관측값 계산용 합성 기록: 두 대안을 고객 가치·접근 가능성·자원 부담으로 비교하고 핵심 가정과 보류 이유를 제시함",
+                "requirement_refs": [
+                  "ev_opportunity"
+                ],
+                "context": {
+                  "coverage_id": "opportunity_judgment_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v2",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_hypothesis_testing",
+                "synthetic": true,
+                "locator": "baseline#hypothesis_testing",
+                "summary": "고정 관측값 계산용 합성 기록: 검증할 가설·대상·방법·관찰 지표와 사전 중단 또는 수정 기준을 연결함",
+                "requirement_refs": [
+                  "ev_experimentation"
+                ],
+                "context": {
+                  "coverage_id": "hypothesis_testing_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v3",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_execution_planning",
+                "synthetic": true,
+                "locator": "baseline#execution_planning",
+                "summary": "고정 관측값 계산용 합성 기록: 담당·일정·외부 의존성과 후속 확인을 연결한 실행 계획을 제시함",
+                "requirement_refs": [
+                  "ev_execution"
+                ],
+                "context": {
+                  "coverage_id": "execution_planning_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v4",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_business_communication",
+                "synthetic": true,
+                "locator": "baseline#business_communication",
+                "summary": "고정 관측값 계산용 합성 기록: 핵심 사실·가정·요청을 구분하고 상대의 이해와 다음 행동을 확인함",
+                "requirement_refs": [
+                  "ev_communication"
+                ],
+                "context": {
+                  "coverage_id": "business_communication_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v5",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_protocol",
+                "synthetic": true,
+                "locator": "baseline#protocol",
+                "summary": "추가합성casegatefalse",
+                "requirement_refs": [
+                  "ev_protocol"
+                ],
+                "context": {
+                  "coverage_id": "session_protocol_scope",
+                  "period_id": "interview_session",
+                  "unit_id": "structured_response",
+                  "version_id": "fixture_v6",
+                  "effective_at": "2026-11-30T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              }
+            ],
+            "criteria": {
+              "customer_understanding": {
+                "status": "observed",
+                "level_id": "l2",
+                "evidence_refs": [
+                  "r_customer_understanding"
+                ],
+                "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "opportunity_judgment": {
+                "status": "observed",
+                "level_id": "l2",
+                "evidence_refs": [
+                  "r_opportunity_judgment"
+                ],
+                "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "hypothesis_testing": {
+                "status": "observed",
+                "level_id": "l2",
+                "evidence_refs": [
+                  "r_hypothesis_testing"
+                ],
+                "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "execution_planning": {
+                "status": "observed",
+                "level_id": "l2",
+                "evidence_refs": [
+                  "r_execution_planning"
+                ],
+                "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "business_communication": {
+                "status": "observed",
+                "level_id": "l2",
+                "evidence_refs": [
+                  "r_business_communication"
+                ],
+                "rationale": "해당 anchor 조건을 고정한 합성 fixture; AI가 실제 응답을 판별한 결과 아님",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              }
+            },
+            "gates": {
+              "session_protocol": {
+                "status": "observed",
+                "value": false,
+                "evidence_refs": [
+                  "r_protocol"
+                ],
+                "rationale": "추가합성scope시험에서case요건false로고정"
+              }
+            },
+            "context": {
+              "session_label": "합성 세션 A",
+              "format": "plain"
+            },
+            "request_stage_id": "structured_interview"
+          },
+          "result": {
+            "run_status": "computed",
+            "rubric_id": "bd_case_gate_probe",
+            "rubric_version": "0.3.0",
+            "case_id": "case_gate",
+            "score": 75,
+            "score_status": "available",
+            "coverage": 1,
+            "criterion_results": {
+              "customer_understanding": {
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "opportunity_judgment": {
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "hypothesis_testing": {
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "execution_planning": {
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              },
+              "business_communication": {
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ],
+                  "observation_kind": "demonstrated_performance"
+                }
+              }
+            },
+            "gate_results": {
+              "session_protocol": "not_satisfied"
+            },
+            "recommendation": "blocked",
+            "unresolved": [],
+            "trace": [
+              {
+                "preflight_status": "ready",
+                "stage_id": "structured_interview",
+                "cutoff_at": "2026-11-30T00:00:00+09:00",
+                "note": "맥락 필드 일치 확인. 문서 진위·의미·인간 승인 검증은 아님"
+              },
+              {
+                "criterion": "customer_understanding",
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ]
+                }
+              },
+              {
+                "criterion": "opportunity_judgment",
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "weight": 20,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ]
+                }
+              },
+              {
+                "criterion": "hypothesis_testing",
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "weight": 20,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ]
+                }
+              },
+              {
+                "criterion": "execution_planning",
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ]
+                }
+              },
+              {
+                "criterion": "business_communication",
+                "status": "observed",
+                "level_id": "l2",
+                "utility": 75,
+                "weight": 10,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "l2"
+                  ]
+                }
+              },
+              {
+                "gate": "session_protocol",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": false,
+                "result": "not_satisfied"
+              },
+              {
+                "aggregation": "weighted_sum",
+                "numerator": "7500/1",
+                "denominator": "100/1",
+                "coverage": "1/1",
+                "score_exact": "75/1"
+              },
+              {
+                "threshold_id": "total_min",
+                "target": "total",
+                "exact_value": "75/1",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "customer_min",
+                "target": "customer_understanding",
+                "exact_value": "75/1",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "execution_min",
+                "target": "execution_planning",
+                "exact_value": "75/1",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "priority": "gate_failure",
+                "recommendation": "blocked",
+                "blocked_scopes": [
+                  "synthetic_case"
+                ]
+              }
+            ],
+            "final_authority": "human",
+            "decision_scope": "synthetic_case",
+            "blocked_scopes": [
+              "synthetic_case"
+            ],
+            "reasons": [
+              {
+                "code": "case_gate_failed",
+                "source_type": "gate",
+                "source_id": "session_protocol",
+                "scope": "synthetic_case",
+                "next_action": "review_case"
+              }
+            ],
+            "errors": [],
+            "decision_context": {
+              "stage_id": "structured_interview",
+              "cutoff_at": "2026-11-30T00:00:00+09:00",
+              "applicability_frozen_at": "2026-11-29T00:00:00+09:00",
+              "allowed_uses": [
+                "합성 면접 기준의 동작 검토"
+              ],
+              "prohibited_transfers": [
+                "실제지원자 채용결정·다른직무/평가단계로 자동이관"
+              ],
+              "request_stage_id": "structured_interview"
+            }
+          }
+        },
+        {
+          "expectation_comparison": [
+            {
+              "target": "/score",
+              "expected": 75,
+              "actual": 75,
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/recommendation",
+              "expected": "blocked",
+              "actual": "blocked",
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/blocked_scopes",
+              "expected": [
+                "synthetic_case"
+              ],
+              "actual": [
+                "synthetic_case"
+              ],
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/reasons/0/code",
+              "expected": "case_gate_failed",
+              "actual": "case_gate_failed",
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/reasons/0/next_action",
+              "expected": "review_case",
+              "actual": "review_case",
+              "matches_proposed_expectation": true
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "기대값은인간미승인. 현재작성Agent의시험이며실제자료진위·타당성·인간일치도검증아님",
+        "새메타데이터는고정합성전제. 원문없는날짜·승인을검증된사실로추론하지않음"
+      ],
+      "errors": []
+    }
+  ]
+}

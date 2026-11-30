@@ -1,0 +1,23 @@
+{
+  "planned_cases": 72,
+  "completed": 72,
+  "domains": {
+    "interview": {
+      "cases": 35,
+      "provisional_observation": 34,
+      "observation_only": 1
+    },
+    "business": {
+      "cases": 37,
+      "provisional_observation": 36,
+      "observation_only": 1
+    }
+  },
+  "raw_typed_results": 81,
+  "proposed_expectation_case_comparisons": 68,
+  "mismatches": [],
+  "approved_verdicts": 0,
+  "old_typed_results_compared": 62,
+  "unchanged_old_results": 60,
+  "intentional_old_changes": 2
+}
