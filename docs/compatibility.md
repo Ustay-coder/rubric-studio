@@ -34,6 +34,15 @@ An installation report can support discovery and workflow observations for that 
 
 ## Existing case-study records
 
-The [example records](../examples/README.md) contain 72 synthetic cases executed in the original local trial: 70 deterministic provisional observations and two single-agent exploratory reviews. They are not seven-app installation trials, independent human-approved test passes, or empirical validation. The runtime used for those recorded calculations is not bundled.
+The [example records](../examples/README.md) contain 72 synthetic cases executed in the original local trial: 70 deterministic provisional observations and two single-agent exploratory reviews. They are not seven-app installation trials, independent human-approved test passes, or empirical validation. The original Python runtime used for those records is not bundled. v0.4 adds a separate shared JavaScript implementation and compares its results with those historical observations.
 
 Machine-readable evidence status: [compatibility.json](../compatibility.json).
+
+
+## v0.4 workspace evidence (2026-12-01)
+
+Chromium 158.0.8127.38 passed 18 functional checks over a loopback HTTP preview: full edits, explicit multidimensional conversion, synthetic assumptions, autosave/restore, blocked/quota-limited storage, tab conflicts, downloads/reopening/import, small screens/keyboard, disabled JavaScript, escaped untrusted text, and three domains. [Browser record](verification/browser-results.json). The test tool blocks file-protocol navigation; direct-file persistence in every browser is not established.
+
+The JavaScript calculator matched 81 recorded typed snapshots across the five original suites. This compares provisional observations; it does not rerun the two AI exploratory cases, approve oracles, or establish validity/fairness. [Comparison](verification/regression-results.json).
+
+Software checks: 24 core tests, 7 renderer tests, and 21 installer tests. Installer tests cover clean v0.3 upgrade and preservation of modified copies. These numbers are separate from synthetic case verdicts and seven-app discovery.

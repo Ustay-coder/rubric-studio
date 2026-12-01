@@ -4,7 +4,7 @@ For the clone-and-setup flow, start at [Quick start and Install](../../README.md
 
 ## Manual installation
 
-1. Download the [v0.3.0 Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip) and extract it.
+1. Download the [v0.4.0 Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.4.0/rubric-studio-v0.4.0.zip) and extract it.
 2. Keep the `rubric-studio/` folder with `SKILL.md`, the three files in `references/`, and `LICENSE`.
 3. Choose one destination in your platform guide and copy the entire folder. Avoid an extra nested `rubric-studio/rubric-studio/` level.
 4. Open or refresh an agent session, explicitly select the Skill, and confirm its name/version and access to the references.
@@ -19,7 +19,7 @@ The manual archive is the Skill itself; it does not include the repository's set
 | GitHub Copilot | [Guide](github-copilot.md) | `.github/skills/rubric-studio/` |
 | Cursor | [Guide](cursor.md) | `.cursor/skills/rubric-studio/` |
 | Windsurf / Devin Desktop | [Guide](windsurf.md) | Current `.devin/skills/rubric-studio/`; legacy path explained in guide |
-| ChatGPT | [Guide](chatgpt.md) | Attach the four Markdown files; no local web installation |
+| ChatGPT | [Guide](chatgpt.md) | Provide the complete ZIP for HTML generation; four documents support methodology only |
 
 ## Alternative: GitHub CLI
 
@@ -27,7 +27,7 @@ If your GitHub CLI supports `gh skill`, you can install the released Skill direc
 
 ```text
 gh skill preview Ustay-coder/rubric-studio rubric-studio
-gh skill install Ustay-coder/rubric-studio rubric-studio --agent claude-code --scope project --pin v0.3.0
+gh skill install Ustay-coder/rubric-studio rubric-studio --agent claude-code --scope project --pin v0.4.0
 ```
 
 Change the agent according to its guide. The official command is documented by [GitHub CLI](https://cli.github.com/manual/gh_skill_install). It manages its own provenance metadata and can choose a shared discovery path. Do not mix that tracking with this repository's setup receipt; use the installation method that owns your copy.

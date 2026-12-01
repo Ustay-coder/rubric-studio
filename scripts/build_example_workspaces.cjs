@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const C=require('../skills/rubric-studio/assets/workspace/core.js'),root=path.resolve(__dirname,'..');
+const domains=[['household-travel','여행 숙소'],['interview','면접'],['new-business','신규사업']];
+for(const [domain,label] of domains){
+ const src=path.join(root,'examples',domain),out=path.join(root,'examples/workspaces',domain);fs.mkdirSync(out,{recursive:true});
+ const r=C.parse(fs.readFileSync(path.join(src,'rubric.json'),'utf8')),s=C.parse(fs.readFileSync(path.join(src,'tests.json'),'utf8'));
+ const analysis={rubric_fingerprint:C.fingerprint(r),status:'ai_exploratory',dimensions:C.DIMENSIONS.map(id=>({id,status:['validity','reliability','fairness'].includes(id)?'empirical_required':'ai_exploratory',note:['validity','reliability','fairness'].includes(id)?'합성 설계와 계산만으로 입증할 수 없습니다. 인간 검토·실증 자료가 필요합니다.':'작성 Agent가 기준의 구조와 해석 위험을 탐색했습니다. 독립 검증이나 승인 완료를 뜻하지 않습니다.'})),issues:domain==='household-travel'?[{dimension:'completeness',title:'필수 조건과 선호를 구별하세요.',description:'인원·예산·주차는 높은 총점으로 대체할 수 있는지 별도 합의가 필요합니다.',evidence:'constraints와 decision.compensation_rationale',proposal:'합의한 조건만 필수 조건으로 유지하고 다른 항목과 구분합니다.'},{dimension:'verifiability',title:'안내가 없으면 확인이 필요합니다.',description:'주차 정보가 없다고 주차 불가나 0점으로 확정하지 않습니다.',evidence:'parking_unknown 가상 입력',proposal:'정보 없음 상태와 확인 방법을 남깁니다.'},{dimension:'clarity',title:'위치 최소 기준은 설계 제안입니다.',description:'현재 위치효용50과 총점75의 조합은 사용자 승인 전입니다.',evidence:'decision.thresholds 및 governance.approval',proposal:'여행 구성원이 보상 허용 여부와 실제 판단 근거를 합의합니다.'}]:[{dimension:'robustness',title:'원래 맥락에서 가상 규칙을 확인하세요.',description:'기존 '+label+' 사례의 자료 기준일·단계·입력 전제를 보존했습니다.',evidence:'examples/'+domain+'/quality-report.md 및 tests.json',proposal:'편집 후 품질 재검토를 요청하고 기준의 해석 범위를 확인합니다.'},{dimension:'verifiability',title:'미확인 자료를 낮은 수준으로 바꾸지 마세요.',description:'정보 부족·자료 상충·적용 제외는 관찰된 낮은 수준과 다릅니다.',evidence:'기존 missing_evidence 시험과 specification §3',proposal:'가상 입력의 수준과 근거를 함께 확인합니다.'}]};
+ const w=C.createWorkspace(r,s,analysis);if(domain==='household-travel')w.presentation.case_labels={balanced_plan:'기본안 · 선호 일부 충족',three_guests_only:'정원 세 명 · 총점은 높음',parking_unknown:'주차 안내 없음',low_location_high_total:'위치 미달 · 총점 75점'};fs.writeFileSync(path.join(out,'workspace.json'),C.stringify(w,true)+'\n');
+ const html=path.join(out,'rubric-studio.html');if(fs.existsSync(html))fs.unlinkSync(html);
+ cp.execFileSync('python3',[path.join(root,'skills/rubric-studio/scripts/render_workspace.py'),path.join(out,'workspace.json'),'--output',html],{stdio:'pipe'});
+ console.log(domain+': '+C.validateRubric(r).length+' spec errors, '+s.fixtures.length+' fixtures');
+}

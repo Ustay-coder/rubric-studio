@@ -1,7 +1,7 @@
 {
   "checked_at": "2026-11-30",
   "selection_basis": "user_selected_installation_oriented_seven_environments_not_a_global_usage_ranking",
-  "skill_version": "0.3.0",
+  "skill_version": "0.4.0",
   "publication_status": "open_source_preview",
   "platforms": [
     {
@@ -143,11 +143,30 @@
   "installer_verification": {
     "available": true,
     "native_destination_mappings": 6,
-    "local_tests": 16,
+    "local_tests": 21,
     "environment": "Darwin",
     "python": "3.14.5",
     "scope": "isolated filesystem operations only",
     "ai_app_discovery_tested": false,
-    "powershell_wrapper": "not_run"
+    "powershell_wrapper": "not_run",
+    "legacy_v03_upgrade_tested": true
+  },
+  "workspace_verification": {
+    "checked_at": "2026-12-01",
+    "browser": "Chromium 158.0.8127.38",
+    "transport": "loopback_http",
+    "functional_checks": 18,
+    "failed": 0,
+    "direct_file_protocol_test": "not_run_tool_blocks_navigation",
+    "cross_app_discovery": "not_run",
+    "renderer_tests": 7,
+    "core_tests": 24,
+    "historical_snapshot_comparisons": 81,
+    "historical_snapshot_matches": 81,
+    "human_approved_case_verdicts": 0,
+    "sources": [
+      "docs/verification/browser-results.json",
+      "docs/verification/regression-results.json"
+    ]
   }
 }

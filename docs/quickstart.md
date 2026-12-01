@@ -4,7 +4,7 @@ Begin with an existing rubric, its purpose, and the stage where it will be used.
 
 ## Install and select the Skill
 
-Follow [your installation guide](install/README.md), then explicitly select Rubric Studio using that product's invocation mechanism. The five mode names are not separate installed commands. In ChatGPT's document-attachment fallback, attach `SKILL.md` and the three reference Markdown files and ask it to follow them for this task.
+Follow [your installation guide](install/README.md), then explicitly select Rubric Studio using that product's invocation mechanism. The five mode names are not separate installed commands. For HTML in ChatGPT, provide the complete bundle and verify extraction and Python/file tools. Four core documents alone support methodology without standard HTML assets.
 
 ## Audit your rubric
 
@@ -27,6 +27,12 @@ Label unexecuted calculations not_run.
 Purpose and stage let the audit start; they do not make an incomplete rubric executable. Evidence cutoff, units, observation protocols, applicability authority, and other gaps may still require clarification. If normalization is useful, preserve the original and produce a versioned draft without concealing missing fields. Exported JSON is not a validated executable specification merely because it parses.
 
 Review the report before adopting a revision. Weights, gates, thresholds, applicability choices, and test expectations are design decisions requiring the relevant human review.
+
+## Choose an editable result
+
+After the first result, choose the offered HTML workspace or continue in chat. To request it directly: "Create an editable Rubric Studio HTML workspace with this draft and synthetic inputs. Preserve the original and mark pending approvals and stale analysis. Open it and report the checks actually performed."
+
+Edit criteria, evidence, anchors, weights, gates, and thresholds in the common form. Download HTML or workspace JSON to resume; send the work file and review request to your AI for semantic re-review. Autosave is best effort. [Workspace guide](workspace.md).
 
 ## Try the synthetic interview example first
 

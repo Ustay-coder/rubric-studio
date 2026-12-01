@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-01 — Editable workspace Preview
+
+- Add optional self-contained HTML with full criteria editing, exact spec 0.3 calculations, synthetic inputs, before/after comparison, and eight-dimension analysis display.
+- Add supported-environment autosave, restore/conflict handling, HTML/JSON export/import, and AI review handoff.
+- Preserve originals; edits create drafts and invalidate applicable analysis, approval, and test assumptions.
+- Bundle the Python renderer and shared JavaScript calculator; update the eleven-file installer and clean v0.3 upgrade path.
+- Add travel, interview, and business workspaces and software/browser checks. No seven-app discovery or empirical validity/fairness claim.
+
+## Setup and documentation updates after 0.3.0
 
 - Make repository READMEs English-only and remove the separate Korean root README.
 - Adopt a Quick start / Install / machine setup / optional project setup / other agents flow, with an agent-paste installation request.

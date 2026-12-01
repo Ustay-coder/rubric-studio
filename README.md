@@ -2,9 +2,9 @@
 
 **Find the gaps in your evaluation criteria before you use them.**
 
-Rubric Studio turns an AI agent into a partner for reviewing evaluation criteria: it examines your existing rubric, explains issues, proposes revisions, and helps you test the rules on synthetic cases. Use it for interviews, business/project reviews, public programs, and other evaluations before they begin.
+Rubric Studio turns an AI agent into a partner for reviewing evaluation criteria: it examines your existing rubric, explains issues, proposes revisions, and helps you test the rules on synthetic cases. Use it for interviews, business/project reviews, public programs, and everyday choice criteria before evaluation begins. On request, it creates an editable HTML workspace for criteria, synthetic experiments, and file export.
 
-**Open source. MIT licensed. Skill v0.3.0 Preview.**
+**Open source. MIT licensed. Skill v0.4.0 Preview.**
 
 **Who this is for:**
 
@@ -22,7 +22,7 @@ Rubric Studio helps make these choices explicit: what each criterion measures, w
 
 1. **Install Rubric Studio.** Paste the installation request below into your agent. The agent clones this repository and runs `./setup`.
 2. **Start an audit.** In Claude Code, invoke `/rubric-studio`; in Codex, use `$rubric-studio`. Provide your evaluation criteria, their purpose, and the stage where they will be used.
-3. **Review the findings.** Ask for a quality report and a before/after view of proposed revisions. Missing information and assumptions stay explicit.
+3. **Choose how to review.** When offered, choose an editable HTML workspace or continue in chat. Edit criteria, weights, anchors, evidence, and rules, then inspect synthetic results. Missing information and assumptions stay explicit.
 4. **Try synthetic cases.** Once the required specification is complete, ask for `simulate` to examine boundaries, missing evidence, and core-criterion requirements. Actual tool runs and unexecuted work must be reported separately.
 
 Start with the audit. When you need more, use `design` to create a rubric, `improve` to revise it, and `export` to share it. These are modes of one Skill, not separate installed commands. [Full first-use guide](docs/quickstart.md).
@@ -35,7 +35,7 @@ Start with the audit. When you need more, use `design` to create a rubric, `impr
 
 Open Claude Code and paste this. Let the agent handle the installation.
 
-> Install Rubric Studio for Claude Code: run **`git clone --single-branch --depth 1 https://github.com/Ustay-coder/rubric-studio.git "$HOME/rubric-studio" && cd "$HOME/rubric-studio" && ./setup`**. If the checkout already exists, inspect its remote and local changes before reusing it. Then run `./setup --host claude --status` and confirm that `SKILL.md`, its three references, and `LICENSE` were installed. Open a new session if necessary and check that `/rubric-studio` is discoverable. Report file setup and agent discovery separately. Offer the project setup below if I want to share it with teammates.
+> Install Rubric Studio for Claude Code: run **`git clone --single-branch --depth 1 https://github.com/Ustay-coder/rubric-studio.git "$HOME/rubric-studio" && cd "$HOME/rubric-studio" && ./setup`**. If the checkout already exists, inspect its remote and local changes before reusing it. Then run `./setup --host claude --status` and confirm that the complete Skill payload, including workspace assets and the Python renderer, was installed. Open a new session if necessary and check that `/rubric-studio` is discoverable. Report file setup and agent discovery separately. Offer the project setup below if I want to share it with teammates.
 
 For Codex, use the same request with **`./setup --host codex`**, check with `./setup --host codex --status`, and invoke **`$rubric-studio`**.
 
@@ -74,15 +74,20 @@ cd "$HOME/rubric-studio"
 | [GitHub Copilot](docs/install/github-copilot.md) | `./setup --host copilot` | `~/.copilot/skills/rubric-studio/` | CLI: `/rubric-studio` |
 | [Cursor](docs/install/cursor.md) | `./setup --host cursor` | `~/.cursor/skills/rubric-studio/` | Select `rubric-studio` in the `/` menu |
 | [Windsurf / Devin Desktop](docs/install/windsurf.md) | `./setup --host devin` | `~/.config/devin/skills/rubric-studio/` | `/rubric-studio` |
-| [ChatGPT](docs/install/chatgpt.md) | `./setup --host chatgpt` prints instructions | No files installed | Attach the four Markdown files and ask to use them |
+| [ChatGPT](docs/install/chatgpt.md) | `./setup --host chatgpt` prints instructions | No files installed | Provide the complete Skill ZIP in a file-enabled conversation; see the guide |
 
-ChatGPT is **instruction-only** here: document attachment is a fallback, not a native installation or a published plugin. The current Devin path is distinct from older Windsurf/Cascade installations; consult its guide for legacy versions.
+ChatGPT is **instruction-only** here: file context is a fallback, not a native installation or published plugin. Four core documents alone omit the HTML resources; editable workspaces need the complete bundle and file-generation tools. The current Devin path is distinct from older Windsurf/Cascade installations; consult its guide for legacy versions.
 
 Host paths and invocation guidance follow public official documentation. Setup's file operations are tested in isolated directories; seven-app discovery and workflows have not been directly tested. This repository does not publish a ChatGPT or Cursor marketplace plugin. [Evidence and compatibility](docs/compatibility.md).
 
-Prefer a download? Use the [v0.3.0 Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip) and the [manual install guide](docs/install/README.md). That archive contains the four methodology documents plus `LICENSE`; the setup helpers live in this Git checkout.
+Prefer a download? Use the [v0.4.0 Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.4.0/rubric-studio-v0.4.0.zip) and the [manual install guide](docs/install/README.md). That archive contains the methodology, workspace contract, HTML/CSS/JavaScript assets, Python renderer, and LICENSE. Repository setup helpers live in this checkout.
 
 ## See it work
+
+**Try an editable result.** Download the [interview HTML](examples/workspaces/interview/rubric-studio.html), then open it in a browser. GitHub shows source; use Download raw file. [Travel HTML](examples/workspaces/household-travel/rubric-studio.html) and [new-business HTML](examples/workspaces/new-business/rubric-studio.html) use the same editor. [Workspace guide](docs/workspace.md).
+
+![Editable travel criteria and a synthetic result](docs/images/workspace.png)
+
 
 **Illustrative synthetic example.** This is an abbreviated rubric and a manual illustration, not a new tool-run record or an assessment of a person.
 
@@ -132,6 +137,7 @@ One Skill provides five modes. Use the mode names in your request; they are not 
 
 | Need | Read |
 |---|---|
+| Editable results, storage, import, and AI review | [Workspace guide](docs/workspace.md) |
 | First audit, another example, or starting from scratch | [Quickstart](docs/quickstart.md) |
 | Setup flags, updates, and removal | [Setup guide](docs/install/setup.md) |
 | Manual setup and all seven environments | [Installation guides](docs/install/README.md) |
@@ -145,10 +151,10 @@ One Skill provides five modes. Use the mode names in your request; they are not 
 
 - This workflow is for criteria design before evaluation. It excludes real candidate/company assessment and final selection decisions. Use synthetic cases for simulation; genuine approvals and final authority remain human.
 - The [existing case records](examples/README.md) cover 72 synthetic cases from the original local trial, with zero human-approved verdicts. They do not establish real-world validity, fairness, or human inter-rater reliability.
-- There is no bundled runtime or JSON Schema. Computation depends on available tools; without them, execution is `not_run` and a manual walkthrough must be labeled separately.
-- The canonical methodology is currently Korean with stable English identifiers. English onboarding does not constitute a full translation of the specification. Your AI provider's permissions and data-handling settings still apply.
+- The bundle includes a narrow spec 0.3 JavaScript calculator and Python HTML renderer. There is no JSON Schema, general formula engine, or automatic semantic/empirical evaluator. Missing tools or assets must be disclosed.
+- The canonical methodology is currently Korean with stable English identifiers. The initial workspace labels are also Korean. English onboarding does not constitute a full translation of the specification. Your AI provider's permissions and data-handling settings still apply.
 
-Setup helpers install files; they are not an evaluation runtime. The canonical installed Skill remains the four methodology documents plus its license. Application permissions and discovery are controlled by your agent.
+Setup installs the complete Skill payload. The HTML works locally with no model API or cloud storage. Autosave is best effort and file export remains available. Host permissions control discovery, generation, and preview behavior.
 
 ## License
 

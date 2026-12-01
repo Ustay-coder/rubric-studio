@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<title>@@TITLE@@ · Rubric Studio</title>
+<style id="workspace-style">@@CSS@@</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">Rubric Studio<span>기준을 다듬는 작업실</span></div><div class="header-actions"><span id="save-status" role="status">브라우저에서 열어 편집할 수 있습니다</span><button id="import-button" class="button quiet">불러오기</button><button id="export-button" class="button primary" aria-expanded="false">작업 저장</button></div></header>
+<main id="static-summary" class="static-summary">@@SUMMARY@@<p>편집·가상 계산은 JavaScript를 허용하는 브라우저에서 파일을 열어 사용하세요. 자동 임시저장은 사용 가능한 환경에서 제공됩니다.</p></main>
+<div id="app" hidden>
+<div class="document-heading"><div><p class="context-line" id="context-line"></p><h1 id="document-title"></h1><p id="document-goal"></p></div><div class="document-state"><span id="draft-status" class="badge"></span><span id="version-status"></span></div></div>
+<div id="notice" class="notice" role="status" hidden></div>
+<div id="restore-panel" class="restore-panel" hidden><strong id="restore-title"></strong><p id="restore-description"></p><div><button id="restore-button" class="button primary">임시저장 복원</button><button id="keep-button" class="button quiet">현재 파일 유지</button></div></div>
+<div class="workspace-layout"><nav class="navigation" aria-label="작업 화면"><button data-tab="overview">검토 요약</button><button data-tab="editor">기준 편집</button><button data-tab="quality">점검 사항</button><button data-tab="compare">수정 전후</button><button data-tab="simulate">가상 시험</button><div class="navigation-note"><p>평가를 시작하기 전에<br>기준의 의미와 동작을<br>함께 살펴봅니다.</p><span>v0.4 Preview</span></div></nav><section id="content" class="work-sheet" aria-live="polite"></section><aside id="live-panel" class="live-panel" aria-label="가상 사례 결과"></aside></div>
+</div>
+<section id="export-panel" class="export-panel" hidden aria-label="저장 방법"><h2>작업을 이어서 보려면</h2><p>HTML은 화면을, 작업 파일은 AI 재검토에 필요한 원본과 수정 내용을 함께 담습니다.</p><button id="download-html" class="export-choice">편집 가능한 HTML 저장<span>브라우저에서 다시 열어 이어쓰기</span></button><button id="download-workspace" class="export-choice">작업 파일 저장<span>AI에 전달하거나 다른 화면에서 불러오기</span></button><button id="download-rubric" class="export-choice">평가기준 데이터 저장<span>현재 기준만 rubric.json으로 내보내기</span></button><button id="download-tests" class="export-choice">가상 시험 데이터 저장<span>tests.json의 사례·기대값·기록</span></button><button id="recheck-button" class="export-choice">AI 재검토 요청문 받기<span>작업 파일과 함께 현재 AI 대화에 전달</span></button><button id="close-export" class="button quiet">닫기</button></section>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<dialog id="confirm-dialog"><h2 id="confirm-title">변경 내용을 확인하세요</h2><p id="confirm-description"></p><div class="dialog-actions"><button id="confirm-cancel" class="button quiet">취소</button><button id="confirm-ok" class="button primary">변경 적용</button></div></dialog>
+<footer>Rubric Studio · 합성 사례로 기준을 설계하는 화면 · 최종 판단은 사람에게 있습니다.</footer>
+<script id="workspace-seed" type="application/json">@@SEED@@</script>
+<script id="workspace-archive" type="application/json">@@ARCHIVE@@</script>
+<script id="workspace-core">@@CORE@@</script>
+<script id="workspace-ui">@@UI@@</script>
+</body></html>

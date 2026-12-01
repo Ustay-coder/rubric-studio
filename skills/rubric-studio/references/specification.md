@@ -10,7 +10,7 @@ Rubric Studio의 자체 초안 명세다. 평가 시행 전 설계자를 위한 
 
 실행 범위는 weighted_sum, criterion별 dimensions, boolean hard_gate, gte threshold다. **가중합의 total threshold와 criterion utility threshold를 동시에 AND로 적용**할 수 있다. 확률·상대 순위·가감점·상한·다수 평가자 합산·임의 수식·코드 실행은 지원하지 않는다. 입력 문장을 실행식으로 해석하지 않는다. 지원 밖 규칙은 unsupported_feature로 표시하고 계산 가능한 것으로 꾸미지 않는다. criterion ID `total`은 전체 점수 target과 충돌하므로 사용할 수 없다.
 
-정식 교환 형식은 JSON이다. YAML·표는 같은 의미의 보조 표현이다. 별도 JSON Schema·내장 실행기는 제공하지 않는다. v0.1과 필수 필드가 달라 명시적인 이관이 필요하다.
+정식 교환 형식은 JSON이다. YAML·표는 같은 의미의 보조 표현이다. 별도 JSON Schema는 제공하지 않는다. Skill v0.4는 이 명세를 구현한 공통 JavaScript 계산부를 추가하며, 문서의 규범과 구현의 실제 지원·시험 범위를 구분한다. v0.1과 필수 필드가 달라 명시적인 이관이 필요하다.
 
 ## 2. 명세 데이터 계약
 

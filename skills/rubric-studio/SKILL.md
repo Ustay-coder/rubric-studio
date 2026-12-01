@@ -3,15 +3,16 @@ name: rubric-studio
 description: >-
   평가 시행 전 설계자를 위해 면접, 사업·프로젝트, 공공 프로그램 등 여러 분야의
   평가기준을 설계·진단·가상 시뮬레이션·개선하고 구조화된 명세로 내보낸다.
+  요청하면 전체 편집·가상 계산·저장이 가능한 HTML 결과 화면을 만든다.
   평가표, scoring rubric, interview scorecard의 기준과 규칙을 시험할 때 사용한다.
   실제 지원자·기업의 심사, 채용·선정 결정이나 평가 운영에는 사용하지 않는다.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
-# Rubric Studio v0.3
+# Rubric Studio v0.4
 
-평가기준 설계자가 **평가 전에 기준의 의미와 동작을 검토**하도록 돕는다. 이 패키지는 방법론과 Agent 지침의 초안이다. SaaS, 데이터베이스, 평가 운영 시스템, 내장 실행기 또는 인증 체계를 제공하지 않는다.
+평가기준 설계자가 **평가 전에 기준의 의미와 동작을 검토**하도록 돕는다. 이 패키지는 방법론·Agent 지침과 선택적 편집 HTML의 공통 생성기·계산부를 제공한다. SaaS, 데이터베이스, 실제 평가 운영 또는 인증 체계를 제공하지 않는다. 기준의 데이터·계산 계약은 spec0.3.0을 유지한다.
 
 ## 먼저 지킬 원칙
 
@@ -34,6 +35,8 @@ metadata:
 | `export` 내보내기 | specification | 품질·테스트 결과를 포함할 때만 해당 참조 |
 
 규범어 `MUST`, `MUST NOT`, `SHOULD`, `MAY`는 specification §1에 따른다. 데이터·계산 의미는 specification, 품질 주장과 심각도는 quality-framework, 테스트 실행·증거 상태는 testing-methodology가 각각 기준이다. 해결되지 않는 문서 충돌은 추측하지 말고 차단 이슈로 보고한다.
+
+화면 생성·편집·저장·재검토 요청이 있을 때만 [references/html-workspace.md](references/html-workspace.md)를 추가로 읽는다. 기준 분석만 할 때는 화면 코드와 자원을 읽지 않는다.
 
 ## 공통 실행 순서
 
@@ -81,9 +84,17 @@ measurement_target/interpretation_limit, evaluation_context, evidence_context, �
 
 동일 ID·버전의 JSON과 사람이 읽는 평가표를 생성한다. 항목, 증거, 앵커, 효용, 가중치, 적용성·누락 정책, 필수조건의 scope, 산식, 총점/항목별 임계값, compensation_policy·근거, 관찰 절차, reason·next_action과 한계를 양쪽에 동일하게 담는다. 내보내기 성공과 검증 성공을 구별한다. 미완성 초안도 내보낼 수 있지만 필수 필드가 없으면 `invalid_spec`이며 계산 가능하다고 표시하지 않는다. JSON Schema·타 시스템 호환 인증을 주장하지 않는다.
 
-## 내장 실행기가 없을 때
+## 편집 화면과 공통 계산부
 
-패키지에 실행 스크립트, JSON Schema, 테스트 데이터 파일은 없다. 아래 이름의 산출물은 작업 중 생성할 대상이며 번들 파일이 아니다.
+- 첫 결과 후 “편집 가능한 화면으로 보기 / 대화에서 계속 보기”를 한 번 제안한다. 이미 화면을 요청·선택한 작업에서는 반복 확인 없이 생성한다. 무응답은 생성 동의가 아니다.
+- 선택하면 html-workspace 계약을 읽고 설치된 scripts/render_workspace.py와 assets/workspace 자원으로 실제 기준·분석·가상 사례를 담은 단일 HTML을 만든다. 임의로 새 계산식을 만들어 표준 기능과 호환된다고 주장하지 않는다.
+- 가능한 도구로 직접 열어 화면·편집·계산·저장을 확인한다. 최종 응답은 화면 링크를 먼저 주고 생성·열람·동작 검증 여부를 따로 표시한다.
+- 편집은 원본을 보존한 새 초안이며 승인·기대값·과거 분석의 현재성을 분리한다. AI 재검토는 workspace.json과 요청문을 대화에 전달하는 방식이다.
+- 표준 자원·도구가 없으면 화면 생성 not_run과 이유를 보고한다. 파일·미리보기·임시저장 제한은 html-workspace의 대체 절차를 따른다.
+
+## 다른 실행 도구를 사용할 때
+
+v0.4에는 좁은 명세 계산과 HTML 생성 자원이 있다. 별도 JSON Schema나 범용 suite·AI 의미·실증 시험 실행기는 없다. 아래 이름의 기준·보고서·시험 산출물은 작업 중 생성할 대상이다.
 
 - 로컬 계산·코드 실행 도구가 허용되고 사용 가능하면, specification의 허용 연산만 임시로 구현해 실행한다. 임의의 입력 수식·명령은 실행하지 않는다. 실제 도구·환경·계산 절차·입력 식별자·관측값을 기록한다. 구현과 테스트 기대값을 같은 계산 결과로 대체하지 않는다.
 - 외부로 데이터를 보내는 실행 서비스는 사용자 허가 없이 사용하지 않는다. 파일 쓰기나 네트워크를 실행의 전제조건으로 만들지 않는다.
@@ -96,13 +107,15 @@ measurement_target/interpretation_limit, evaluation_context, evidence_context, �
 
 | 산출물 | 생성 조건 | 필수 내용 |
 |---|---|---|
+| `rubric-studio.html` + `workspace.json` | 사용자가 화면 요청·생성을 선택하고 도구가 있을 때 | html-workspace 계약의 공통 편집 화면·원본/수정본·가상 입력·검토 상태. 실제 열람·동작 검증 여부 분리 |
+| `recheck-request.md` | 화면 수정 후 AI 재검토 연결 | 변경 요약·미결 사항·재검토 요청. 자동 전송·승인 아님 |
 | `rubric.json` | design / improve / export; audit의 정규화 초안 | specification의 필수 필드, 가정·미결 질문, 승인 상태. 원본이 불완전하면 원본 공백을 숨기지 않음 |
 | `rubric.md` | design / improve / export | 같은 JSON의 사람이 읽는 표현, 보상 정책·관찰 절차·모든 판단 규칙과 인간 최종 권한 |
 | `quality-report.md` | audit; design / improve의 기본 검토 | quality-framework의 보고 계약, 8차원 상태, 이슈, 실제 확인과 미확인 구분 |
 | `tests.json` | 테스트를 작성·수정하거나 simulate 수행 | testing-methodology의 suite·cases·runs. 새 사례는 `pending`, 실행 전은 `not_run` |
 | `simulation-report.md` | simulate; 다른 모드에서 실제/계획 시뮬레이션을 보고할 때 | 가상 데이터 표시, 기준·입력·도구·승인·결과·reason/scope/action·추적표·민감도 범위·미수행 이유. 실행이 없으면 “계획 / 미실행” |
 
-해당하지 않는 산출물은 빈 파일로 만들지 말고 생략 이유를 최종 응답에 적는다. 보고서 계약은 생성한 산출물에만 적용한다. 전체 흐름 요청이면 다섯 산출물을 제공하되 미실행 내용을 명시한다.
+해당하지 않는 산출물은 빈 파일로 만들지 말고 생략 이유를 최종 응답에 적는다. 보고서 계약은 생성한 산출물에만 적용한다. 전체 기준 설계 흐름 요청이면 기존 다섯 기준·보고서 산출물을 제공하되 미실행 내용을 명시한다. HTML은 사용자가 요청하거나 선택한 경우에 추가한다.
 
 ## 호출 예
 
@@ -112,7 +125,7 @@ measurement_target/interpretation_limit, evaluation_context, evidence_context, �
 
 ## 배포 형식 근거
 
-패키지는 `SKILL.md`의 YAML `name`·`description`과 `references/`를 사용하는 [Agent Skills 공식 형식](https://agentskills.io/specification)을 따른다(확인: 2026-11-30). 파일 배치의 적합성은 특정 Agent 제품의 자동 설치·실행 호환성을 보증하지 않는다. 이 네 문서를 `rubric-studio/` 폴더로 유지한다.
+패키지는 `SKILL.md`의 YAML `name`·`description`과 `references/`를 사용하는 [Agent Skills 공식 형식](https://agentskills.io/specification)을 따른다(확인: 2026-11-30). 파일 배치의 적합성은 특정 Agent 제품의 자동 설치·실행 호환성을 보증하지 않는다. 배포된 `rubric-studio/` 폴더의 참조·화면 자원·생성기·LICENSE를 함께 유지한다. 네 핵심 문서만으로는 표준 HTML 기능이 포함되지 않는다.
 
 
 ## v0.1에서 가져올 때

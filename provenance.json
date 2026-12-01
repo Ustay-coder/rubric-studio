@@ -1,8 +1,7 @@
 {
-  "release": "0.3.0",
+  "release": "0.4.0",
   "license": "MIT",
   "canonical_documents": "skills/rubric-studio",
-  "methodology_content_changed_for_publication": false,
   "original_v03_documents_sha256": {
     "SKILL.md": "d1fbb7dffc18a4deb1451ceb11e151b1a530dce45f1f4584c0536a27baeb3a2a",
     "references/testing-methodology.md": "bab122d90429a9db0dde465493035de936070dc73e97e2c92d1e20846d78ff07",
@@ -10,5 +9,22 @@
     "references/quality-framework.md": "414853ff9439820dbcd99cf30d8d57513df78b37d650d2df16e6515ab13cccaf"
   },
   "example_origin": "Existing v0.3 synthetic design trial; not seven-app installation trials",
-  "calculation_runtime_bundled": false
+  "calculation_runtime_bundled": true,
+  "v03_publication_content_unchanged": false,
+  "v04_documents_changed": true,
+  "specification_version": "0.3.0",
+  "workspace_format_version": "1.0.0",
+  "current_skill_files_sha256": {
+    "LICENSE": "d7eb066abbdf7e1cd4486356a33bd5f703d9db6989200f6e0f98cee5d1bc8cac",
+    "SKILL.md": "3b60d0a001bcc9c7810ed8bac21719c82308d5b32ee0cb30ded7833b7c03d097",
+    "assets/workspace/core.js": "d6a96d61088e20997721557c145b939aac019bbaf986b5c474bed4a36ff7a0f6",
+    "assets/workspace/styles.css": "20d10e18f2f3857313181a7eab2d75b4de30bbfecf82a3514dfaa48bd4c07765",
+    "assets/workspace/template.html": "488a49872b14b578909be97aeeac0bb456c46da422c5ac362b38bb052e22989e",
+    "assets/workspace/ui.js": "4b5cbabe96a31497ac1e181316005b6644a3850ddfc4336337add3b4350112e5",
+    "references/html-workspace.md": "0ee0385b63ca7bde3bdc68e49a3eb99b85c5ed4ddf881d5f6d702095ae822af5",
+    "references/quality-framework.md": "3caefa366dbb76fadca3f302101a7d82d36b14d113c3347b0f34fbd63de8359c",
+    "references/specification.md": "0b91195a3f43e4f014abe2d9e8eb8a66bcf4e25b392f347134e7d97a9956c83e",
+    "references/testing-methodology.md": "dbbb22843b316d0a9e554c5678d81260d6a1fb73a5190d6158d45fba42e833d3",
+    "scripts/render_workspace.py": "7f77f0addec9f88634ac61aecde00968635e280511ed9bcf61bd72cbd646da9c"
+  }
 }

@@ -1,0 +1,102 @@
+{
+  "browser": "158.0.8127.38",
+  "transport": "loopback HTTP; file: navigation is blocked by the test tool",
+  "checks": [
+    {
+      "name": "initial rendered app, exact result, readable scenario labels",
+      "status": "passed",
+      "detail": "87.50 / pending draft"
+    },
+    {
+      "name": "weight edit invalidates then recomputes with stale analysis and version fork",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "criterion add/delete preserves baseline and manages owned synthetic input",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "full detail fields including anchors, evidence and context are editable",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "dimensions conversion has explicit confirmation and no total",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "unknown and blocked scenario outcomes remain distinct",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "synthetic assumption creation is explicit and leaves human approval pending",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "autosave can be restored after a real reload",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "blocked storage provides file-save fallback",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "quota write failure is visible and preserves edited data",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "two-tab conflict does not overwrite edits silently",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "HTML download/reopen and JSON import retain edits, baseline, diagnostics and run",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "recheck request and criteria downloads are actual files with no AI submission",
+      "status": "passed",
+      "detail": "Downloaded request and rubric; no provider calls"
+    },
+    {
+      "name": "small viewport and keyboard operation have no document overflow",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "JavaScript disabled shows readable static result and instructions",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "untrusted HTML/script text stays text and causes no external requests",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "interview shares the editor and computes preserved baseline",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "new-business shares the editor and computes preserved baseline",
+      "status": "passed",
+      "detail": null
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "limits": [
+    "No seven-app discovery claim.",
+    "Historical AI semantic trials were not rerun."
+  ]
+}

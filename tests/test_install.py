@@ -72,8 +72,8 @@ class InstallTests(unittest.TestCase):
     def test_update_clean_managed_copy(self):
         self.add()
         path = self.source / 'SKILL.md'
-        path.write_text(path.read_text().replace('version: "0.3.0"', 'version: "0.3.1"'))
-        self.assertEqual(self.add(), ('updated', '0.3.1'))
+        path.write_text(path.read_text().replace('version: "0.4.0"', 'version: "0.4.1"'))
+        self.assertEqual(self.add(), ('updated', '0.4.1'))
         self.assertEqual((self.dest / 'SKILL.md').read_bytes(), path.read_bytes())
 
     def test_modified_content_preserved(self):
@@ -175,6 +175,56 @@ class InstallTests(unittest.TestCase):
         self.assertIn('No files installed', output.getvalue())
         self.assertIn('not a native ChatGPT installation', output.getvalue())
         self.assertEqual(list(self.project.iterdir()), [])
+
+
+    def legacy(self):
+        self.dest.mkdir(parents=True)
+        for name in installer.LEGACY_FILES:
+            target = self.dest / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((self.source / name).read_bytes())
+        p = self.dest / 'SKILL.md'
+        p.write_text(p.read_text().replace('version: "0.4.0"', 'version: "0.3.0"'))
+        receipt = {'installer': 'rubric-studio-setup', 'format': 1, 'skill_version': '0.3.0',
+                   'files': {name: installer.digest(self.dest / name) for name in installer.LEGACY_FILES}}
+        (self.dest / installer.RECEIPT).write_text(json.dumps(receipt))
+
+    def test_legacy_payload_upgrade(self):
+        self.legacy()
+        self.assertEqual(installer.inspect_install(self.dest)[0], 'managed')
+        self.assertEqual(self.add(), ('updated', '0.4.0'))
+        for name in installer.FILES:
+            self.assertTrue((self.dest / name).is_file())
+
+    def test_modified_legacy_is_preserved(self):
+        self.legacy()
+        (self.dest / 'SKILL.md').write_text('local edit')
+        with self.assertRaises(installer.InstallError):
+            self.add()
+        self.assertEqual((self.dest / 'SKILL.md').read_text(), 'local edit')
+
+    def test_symlinked_asset_parent_is_rejected(self):
+        real = self.base / 'real-assets'
+        shutil.move(str(self.source / 'assets'), real)
+        (self.source / 'assets').symlink_to(real, target_is_directory=True)
+        with self.assertRaises(installer.InstallError):
+            self.add()
+        self.assertFalse(self.dest.exists())
+
+    def test_missing_workspace_asset_aborts(self):
+        (self.source / 'assets/workspace/core.js').unlink()
+        with self.assertRaises(installer.InstallError):
+            self.add()
+        self.assertFalse(self.dest.exists())
+
+    def test_untrusted_receipt_path_is_rejected(self):
+        self.legacy()
+        p = self.dest / installer.RECEIPT
+        receipt = json.loads(p.read_text())
+        receipt['files']['../../outside'] = 'a' * 64
+        p.write_text(json.dumps(receipt))
+        with self.assertRaises(installer.InstallError):
+            self.add()
 
 
 if __name__ == '__main__':

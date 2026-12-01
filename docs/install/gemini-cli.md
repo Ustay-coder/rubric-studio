@@ -6,8 +6,8 @@
 
 This guide follows [official product documentation](https://geminicli.com/docs/cli/skills/), checked on 2026-11-30. We have not run a Rubric Studio installation test in this app. Account policies, application versions, and execution tools can affect behavior.
 
-1. Download the [Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip) and extract it.
-2. Copy the whole `rubric-studio` folder into your project at `.gemini/skills/rubric-studio/`. Keep all four Markdown files and `LICENSE` together. If that folder already exists, back up local changes outside the discovery directory before replacing it.
+1. Download the [Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.4.0/rubric-studio-v0.4.0.zip) and extract it.
+2. Copy the whole `rubric-studio` folder into your project at `.gemini/skills/rubric-studio/`. Keep the complete folder, including references, workspace assets, renderer, and LICENSE, together. If that folder already exists, back up local changes outside the discovery directory before replacing it.
 3. Open a new agent session. Invocation: Ask Gemini CLI to use the rubric-studio skill.
 4. Use the [English quickstart](../quickstart.md). Keep unexecuted calculations labeled `not_run`.
 
@@ -39,10 +39,10 @@ gemini skills list
 
 ## GitHub CLI로 설치하는 대안
 
-저장소의 `v0.3.0` 버전에 고정해 설치하는 명령이다. 명령 문법은 공식 공개 문서를 근거로 안내하며, Rubric Studio를 해당 제품에 직접 설치해 실행한 기록은 없다.
+저장소의 `v0.4.0` 버전에 고정해 설치하는 명령이다. 명령 문법은 공식 공개 문서를 근거로 안내하며, Rubric Studio를 해당 제품에 직접 설치해 실행한 기록은 없다.
 
 ```text
-gh skill install Ustay-coder/rubric-studio rubric-studio --agent gemini-cli --scope project --pin v0.3.0
+gh skill install Ustay-coder/rubric-studio rubric-studio --agent gemini-cli --scope project --pin v0.4.0
 ```
 
 GitHub CLI가 이 호스트 이름·범위·고정 버전 옵션을 지원하는 근거: [GitHub CLI: gh skill install](https://cli.github.com/manual/gh_skill_install). 도구 버전은 공통 안내에서 확인한다. 설치기의 실제 대상 경로가 위 수동 경로와 다를 수 있으므로 출력 경로를 기록한다.
@@ -50,3 +50,8 @@ GitHub CLI가 이 호스트 이름·범위·고정 버전 옵션을 지원하는
 ## 설치 후 확인
 
 [공통 설치 확인 요청](README.md)을 실행한 뒤 [첫 사용 예제](../quickstart.md)를 따른다. 발견, 참조 읽기, design 산출물, simulate 실행 가능 여부를 따로 확인한다. 계산 도구가 없으면 `not_run`이 정상적인 보고다. 이번 가이드 작성으로 해당 제품의 설치 성공 또는 모델 간 동일한 결과가 입증된 것은 아니다.
+
+
+## Editable workspace in v0.4
+
+Keep the complete installed folder. After a design or audit, ask for an editable HTML workspace and an approved output location. The bundled renderer needs Python 3.10+. Browser scripting, downloads, and storage depend on the host. Report generation, opening, and functional checks separately. [Workspace guide](../workspace.md).

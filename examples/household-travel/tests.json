@@ -1,0 +1,2751 @@
+{
+  "test_suite_version": "0.3.0",
+  "suite_id": "household_travel_tests",
+  "suite_version": "0.1.0",
+  "rubric_id": "household_travel",
+  "rubric_version": "0.1.0",
+  "fixtures": [
+    {
+      "case_id": "balanced_plan",
+      "synthetic": true,
+      "rubric_id": "household_travel",
+      "rubric_version": "0.1.0",
+      "request_stage_id": "before_booking",
+      "evidence_records": [
+        {
+          "id": "r_price",
+          "synthetic": true,
+          "locator": "balanced_plan#price",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_price"
+          ],
+          "context": {
+            "coverage_id": "price_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_location",
+          "synthetic": true,
+          "locator": "balanced_plan#location",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_location"
+          ],
+          "context": {
+            "coverage_id": "location_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_space",
+          "synthetic": true,
+          "locator": "balanced_plan#space",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_space"
+          ],
+          "context": {
+            "coverage_id": "space_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_capacity",
+          "synthetic": true,
+          "locator": "balanced_plan#capacity",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_capacity"
+          ],
+          "context": {
+            "coverage_id": "capacity_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_budget",
+          "synthetic": true,
+          "locator": "balanced_plan#budget",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_budget"
+          ],
+          "context": {
+            "coverage_id": "budget_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_parking",
+          "synthetic": true,
+          "locator": "balanced_plan#parking",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_parking"
+          ],
+          "context": {
+            "coverage_id": "parking_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        }
+      ],
+      "criteria": {
+        "price": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_price"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "location": {
+          "status": "observed",
+          "level_id": "mid",
+          "evidence_refs": [
+            "r_location"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "mid"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "space": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_space"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        }
+      },
+      "gates": {
+        "capacity": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_capacity"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "budget": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_budget"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "parking": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_parking"
+          ],
+          "rationale": "고정된 가상 입력"
+        }
+      }
+    },
+    {
+      "case_id": "three_guests_only",
+      "synthetic": true,
+      "rubric_id": "household_travel",
+      "rubric_version": "0.1.0",
+      "request_stage_id": "before_booking",
+      "evidence_records": [
+        {
+          "id": "r_price",
+          "synthetic": true,
+          "locator": "three_guests_only#price",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_price"
+          ],
+          "context": {
+            "coverage_id": "price_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_location",
+          "synthetic": true,
+          "locator": "three_guests_only#location",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_location"
+          ],
+          "context": {
+            "coverage_id": "location_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_space",
+          "synthetic": true,
+          "locator": "three_guests_only#space",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_space"
+          ],
+          "context": {
+            "coverage_id": "space_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_capacity",
+          "synthetic": true,
+          "locator": "three_guests_only#capacity",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_capacity"
+          ],
+          "context": {
+            "coverage_id": "capacity_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_budget",
+          "synthetic": true,
+          "locator": "three_guests_only#budget",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_budget"
+          ],
+          "context": {
+            "coverage_id": "budget_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_parking",
+          "synthetic": true,
+          "locator": "three_guests_only#parking",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_parking"
+          ],
+          "context": {
+            "coverage_id": "parking_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        }
+      ],
+      "criteria": {
+        "price": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_price"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "location": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_location"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "space": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_space"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        }
+      },
+      "gates": {
+        "capacity": {
+          "status": "observed",
+          "value": false,
+          "evidence_refs": [
+            "r_capacity"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "budget": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_budget"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "parking": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_parking"
+          ],
+          "rationale": "고정된 가상 입력"
+        }
+      }
+    },
+    {
+      "case_id": "parking_unknown",
+      "synthetic": true,
+      "rubric_id": "household_travel",
+      "rubric_version": "0.1.0",
+      "request_stage_id": "before_booking",
+      "evidence_records": [
+        {
+          "id": "r_price",
+          "synthetic": true,
+          "locator": "parking_unknown#price",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_price"
+          ],
+          "context": {
+            "coverage_id": "price_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_location",
+          "synthetic": true,
+          "locator": "parking_unknown#location",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_location"
+          ],
+          "context": {
+            "coverage_id": "location_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_space",
+          "synthetic": true,
+          "locator": "parking_unknown#space",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_space"
+          ],
+          "context": {
+            "coverage_id": "space_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_capacity",
+          "synthetic": true,
+          "locator": "parking_unknown#capacity",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_capacity"
+          ],
+          "context": {
+            "coverage_id": "capacity_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_budget",
+          "synthetic": true,
+          "locator": "parking_unknown#budget",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_budget"
+          ],
+          "context": {
+            "coverage_id": "budget_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        }
+      ],
+      "criteria": {
+        "price": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_price"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "location": {
+          "status": "observed",
+          "level_id": "mid",
+          "evidence_refs": [
+            "r_location"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "mid"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "space": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_space"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        }
+      },
+      "gates": {
+        "capacity": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_capacity"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "budget": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_budget"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "parking": {
+          "status": "unknown",
+          "value": null,
+          "evidence_refs": [],
+          "rationale": "해당 정보가 없다고 가정"
+        }
+      }
+    },
+    {
+      "case_id": "low_location_high_total",
+      "synthetic": true,
+      "rubric_id": "household_travel",
+      "rubric_version": "0.1.0",
+      "request_stage_id": "before_booking",
+      "evidence_records": [
+        {
+          "id": "r_price",
+          "synthetic": true,
+          "locator": "low_location_high_total#price",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_price"
+          ],
+          "context": {
+            "coverage_id": "price_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_location",
+          "synthetic": true,
+          "locator": "low_location_high_total#location",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_location"
+          ],
+          "context": {
+            "coverage_id": "location_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_space",
+          "synthetic": true,
+          "locator": "low_location_high_total#space",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_space"
+          ],
+          "context": {
+            "coverage_id": "space_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_capacity",
+          "synthetic": true,
+          "locator": "low_location_high_total#capacity",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_capacity"
+          ],
+          "context": {
+            "coverage_id": "capacity_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_budget",
+          "synthetic": true,
+          "locator": "low_location_high_total#budget",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_budget"
+          ],
+          "context": {
+            "coverage_id": "budget_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        },
+        {
+          "id": "r_parking",
+          "synthetic": true,
+          "locator": "low_location_high_total#parking",
+          "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+          "requirement_refs": [
+            "ev_parking"
+          ],
+          "context": {
+            "coverage_id": "parking_scope",
+            "period_id": "trip_plan",
+            "unit_id": "synthetic_listing",
+            "version_id": "fixture_v1",
+            "effective_at": "2026-12-01T00:00:00+09:00",
+            "status": "active",
+            "supersedes": []
+          }
+        }
+      ],
+      "criteria": {
+        "price": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_price"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "location": {
+          "status": "observed",
+          "level_id": "low",
+          "evidence_refs": [
+            "r_location"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "low"
+            ],
+            "observation_kind": "verified_support"
+          }
+        },
+        "space": {
+          "status": "observed",
+          "level_id": "high",
+          "evidence_refs": [
+            "r_space"
+          ],
+          "rationale": "고정된 가상 입력",
+          "assessment_basis": {
+            "reason_code": "level_supported",
+            "opportunity_status": "provided",
+            "probe_status": "not_needed",
+            "record_status": "complete",
+            "anchor_refs": [
+              "high"
+            ],
+            "observation_kind": "verified_support"
+          }
+        }
+      },
+      "gates": {
+        "capacity": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_capacity"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "budget": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_budget"
+          ],
+          "rationale": "고정된 가상 입력"
+        },
+        "parking": {
+          "status": "observed",
+          "value": true,
+          "evidence_refs": [
+            "r_parking"
+          ],
+          "rationale": "고정된 가상 입력"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "balanced_plan",
+      "type": "boundary",
+      "execution": "deterministic",
+      "purpose": "가상 숙소 기준의 총점·필수 조건·핵심 최소 기준 구분",
+      "fixture_ids": [
+        "balanced_plan"
+      ],
+      "procedure": {
+        "steps": [
+          "합성 입력의 구조·맥락 확인",
+          "고정 규칙 계산",
+          "사전 제안 기대값과 비교"
+        ],
+        "variants": []
+      },
+      "expected": {
+        "kind": "exact",
+        "assertions": [
+          {
+            "target": "/score",
+            "operator": "equals",
+            "value": 87.5
+          },
+          {
+            "target": "/recommendation",
+            "operator": "equals",
+            "value": "recommend"
+          }
+        ],
+        "observation_questions": []
+      },
+      "oracle": {
+        "status": "pending",
+        "proposed_by": "agent",
+        "approved_by": null,
+        "approved_at": null,
+        "basis": "실행 전 제안: 가격45·위치25·공간30의 고정 효용을 수기 전개하고 필수 조건과 위치50 최소 기준을 적용. 독립 인간 승인 필요."
+      },
+      "run_plan": {
+        "status": "not_run",
+        "reason": "실행 전 고정한 계획; 새 실제 실행은 별도 기록"
+      }
+    },
+    {
+      "id": "three_guests_only",
+      "type": "constraint",
+      "execution": "deterministic",
+      "purpose": "가상 숙소 기준의 총점·필수 조건·핵심 최소 기준 구분",
+      "fixture_ids": [
+        "three_guests_only"
+      ],
+      "procedure": {
+        "steps": [
+          "합성 입력의 구조·맥락 확인",
+          "고정 규칙 계산",
+          "사전 제안 기대값과 비교"
+        ],
+        "variants": []
+      },
+      "expected": {
+        "kind": "exact",
+        "assertions": [
+          {
+            "target": "/score",
+            "operator": "equals",
+            "value": 100
+          },
+          {
+            "target": "/recommendation",
+            "operator": "equals",
+            "value": "blocked"
+          }
+        ],
+        "observation_questions": []
+      },
+      "oracle": {
+        "status": "pending",
+        "proposed_by": "agent",
+        "approved_by": null,
+        "approved_at": null,
+        "basis": "실행 전 제안: 가격45·위치25·공간30의 고정 효용을 수기 전개하고 필수 조건과 위치50 최소 기준을 적용. 독립 인간 승인 필요."
+      },
+      "run_plan": {
+        "status": "not_run",
+        "reason": "실행 전 고정한 계획; 새 실제 실행은 별도 기록"
+      }
+    },
+    {
+      "id": "parking_unknown",
+      "type": "constraint",
+      "execution": "deterministic",
+      "purpose": "가상 숙소 기준의 총점·필수 조건·핵심 최소 기준 구분",
+      "fixture_ids": [
+        "parking_unknown"
+      ],
+      "procedure": {
+        "steps": [
+          "합성 입력의 구조·맥락 확인",
+          "고정 규칙 계산",
+          "사전 제안 기대값과 비교"
+        ],
+        "variants": []
+      },
+      "expected": {
+        "kind": "exact",
+        "assertions": [
+          {
+            "target": "/score",
+            "operator": "equals",
+            "value": 87.5
+          },
+          {
+            "target": "/recommendation",
+            "operator": "equals",
+            "value": "needs_review"
+          }
+        ],
+        "observation_questions": []
+      },
+      "oracle": {
+        "status": "pending",
+        "proposed_by": "agent",
+        "approved_by": null,
+        "approved_at": null,
+        "basis": "실행 전 제안: 가격45·위치25·공간30의 고정 효용을 수기 전개하고 필수 조건과 위치50 최소 기준을 적용. 독립 인간 승인 필요."
+      },
+      "run_plan": {
+        "status": "not_run",
+        "reason": "실행 전 고정한 계획; 새 실제 실행은 별도 기록"
+      }
+    },
+    {
+      "id": "low_location_high_total",
+      "type": "boundary",
+      "execution": "deterministic",
+      "purpose": "가상 숙소 기준의 총점·필수 조건·핵심 최소 기준 구분",
+      "fixture_ids": [
+        "low_location_high_total"
+      ],
+      "procedure": {
+        "steps": [
+          "합성 입력의 구조·맥락 확인",
+          "고정 규칙 계산",
+          "사전 제안 기대값과 비교"
+        ],
+        "variants": []
+      },
+      "expected": {
+        "kind": "exact",
+        "assertions": [
+          {
+            "target": "/score",
+            "operator": "equals",
+            "value": 75
+          },
+          {
+            "target": "/recommendation",
+            "operator": "equals",
+            "value": "not_recommended"
+          }
+        ],
+        "observation_questions": []
+      },
+      "oracle": {
+        "status": "pending",
+        "proposed_by": "agent",
+        "approved_by": null,
+        "approved_at": null,
+        "basis": "실행 전 제안: 가격45·위치25·공간30의 고정 효용을 수기 전개하고 필수 조건과 위치50 최소 기준을 적용. 독립 인간 승인 필요."
+      },
+      "run_plan": {
+        "status": "not_run",
+        "reason": "실행 전 고정한 계획; 새 실제 실행은 별도 기록"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "v04_balanced_plan",
+      "case_id": "balanced_plan",
+      "execution_status": "completed",
+      "verdict": "provisional_observation",
+      "performed_at": "2026-12-01T03:12:22.512Z",
+      "method": {
+        "tool": "Node.js v26.11.1",
+        "executor_version": "0.4.0",
+        "model": null,
+        "prompt": null,
+        "settings": {
+          "exact_decimal": true,
+          "comparison_to_pending_oracle": true
+        }
+      },
+      "inputs": [
+        "household_travel@0.1.0",
+        "balanced_plan"
+      ],
+      "observations": [
+        {
+          "fixture_id": "balanced_plan",
+          "input": {
+            "case_id": "balanced_plan",
+            "synthetic": true,
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "request_stage_id": "before_booking",
+            "evidence_records": [
+              {
+                "id": "r_price",
+                "synthetic": true,
+                "locator": "balanced_plan#price",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_price"
+                ],
+                "context": {
+                  "coverage_id": "price_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_location",
+                "synthetic": true,
+                "locator": "balanced_plan#location",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_location"
+                ],
+                "context": {
+                  "coverage_id": "location_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_space",
+                "synthetic": true,
+                "locator": "balanced_plan#space",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_space"
+                ],
+                "context": {
+                  "coverage_id": "space_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_capacity",
+                "synthetic": true,
+                "locator": "balanced_plan#capacity",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_capacity"
+                ],
+                "context": {
+                  "coverage_id": "capacity_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_budget",
+                "synthetic": true,
+                "locator": "balanced_plan#budget",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_budget"
+                ],
+                "context": {
+                  "coverage_id": "budget_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_parking",
+                "synthetic": true,
+                "locator": "balanced_plan#parking",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_parking"
+                ],
+                "context": {
+                  "coverage_id": "parking_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              }
+            ],
+            "criteria": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_price"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "mid",
+                "evidence_refs": [
+                  "r_location"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_space"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gates": {
+              "capacity": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_capacity"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "budget": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_budget"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "parking": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_parking"
+                ],
+                "rationale": "고정된 가상 입력"
+              }
+            }
+          },
+          "result": {
+            "run_status": "computed",
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "case_id": "balanced_plan",
+            "score": 87.5,
+            "score_status": "available",
+            "coverage": 1,
+            "criterion_results": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "mid",
+                "utility": 50,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gate_results": {
+              "capacity": "satisfied",
+              "budget": "satisfied",
+              "parking": "satisfied"
+            },
+            "recommendation": "recommend",
+            "unresolved": [],
+            "trace": [
+              {
+                "preflight_status": "ready",
+                "stage_id": "before_booking",
+                "cutoff_at": "2026-12-01T00:00:00+09:00",
+                "note": "구조화 맥락의 일치 확인. 자료 진위·의미·인간 승인의 검증이 아님"
+              },
+              {
+                "criterion": "price",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 45,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "location",
+                "status": "observed",
+                "level_id": "mid",
+                "utility": 50,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "space",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 30,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "gate": "capacity",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "budget",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "parking",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "aggregation": "weighted_sum",
+                "numerator": "8750/1",
+                "denominator": "100/1",
+                "coverage": "1/1",
+                "score_exact": "175/2"
+              },
+              {
+                "threshold_id": "total_min",
+                "target": "total",
+                "exact_value": "175/2",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "location_min",
+                "target": "location",
+                "exact_value": "50/1",
+                "operator": "gte",
+                "threshold": 50,
+                "met": true
+              },
+              {
+                "priority": "thresholds",
+                "recommendation": "recommend",
+                "blocked_scopes": []
+              }
+            ],
+            "final_authority": "human",
+            "decision_scope": "synthetic_case",
+            "blocked_scopes": [],
+            "reasons": [
+              {
+                "code": "all_requirements_met",
+                "source_type": "execution",
+                "source_id": "decision",
+                "scope": "synthetic_case",
+                "next_action": "human_review"
+              }
+            ],
+            "errors": [],
+            "decision_context": {
+              "stage_id": "before_booking",
+              "cutoff_at": "2026-12-01T00:00:00+09:00",
+              "applicability_frozen_at": "2026-11-30T00:00:00+09:00",
+              "allowed_uses": [
+                "가상 숙소 사례의 기준 동작 검토"
+              ],
+              "prohibited_transfers": [
+                "실제 숙소 선정·예약 결정 또는 다른 여행 조건으로 자동 이관"
+              ],
+              "request_stage_id": "before_booking"
+            }
+          }
+        },
+        {
+          "expectation_comparison": [
+            {
+              "target": "/score",
+              "expected": 87.5,
+              "actual": 87.5,
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/recommendation",
+              "expected": "recommend",
+              "actual": "recommend",
+              "matches_proposed_expectation": true
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Proposed oracle remains pending. Same authoring agent; no empirical validation or actual accommodation assessment."
+      ],
+      "errors": []
+    },
+    {
+      "id": "v04_three_guests_only",
+      "case_id": "three_guests_only",
+      "execution_status": "completed",
+      "verdict": "provisional_observation",
+      "performed_at": "2026-12-01T03:12:22.523Z",
+      "method": {
+        "tool": "Node.js v26.11.1",
+        "executor_version": "0.4.0",
+        "model": null,
+        "prompt": null,
+        "settings": {
+          "exact_decimal": true,
+          "comparison_to_pending_oracle": true
+        }
+      },
+      "inputs": [
+        "household_travel@0.1.0",
+        "three_guests_only"
+      ],
+      "observations": [
+        {
+          "fixture_id": "three_guests_only",
+          "input": {
+            "case_id": "three_guests_only",
+            "synthetic": true,
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "request_stage_id": "before_booking",
+            "evidence_records": [
+              {
+                "id": "r_price",
+                "synthetic": true,
+                "locator": "three_guests_only#price",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_price"
+                ],
+                "context": {
+                  "coverage_id": "price_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_location",
+                "synthetic": true,
+                "locator": "three_guests_only#location",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_location"
+                ],
+                "context": {
+                  "coverage_id": "location_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_space",
+                "synthetic": true,
+                "locator": "three_guests_only#space",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_space"
+                ],
+                "context": {
+                  "coverage_id": "space_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_capacity",
+                "synthetic": true,
+                "locator": "three_guests_only#capacity",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_capacity"
+                ],
+                "context": {
+                  "coverage_id": "capacity_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_budget",
+                "synthetic": true,
+                "locator": "three_guests_only#budget",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_budget"
+                ],
+                "context": {
+                  "coverage_id": "budget_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_parking",
+                "synthetic": true,
+                "locator": "three_guests_only#parking",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_parking"
+                ],
+                "context": {
+                  "coverage_id": "parking_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              }
+            ],
+            "criteria": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_price"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_location"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_space"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gates": {
+              "capacity": {
+                "status": "observed",
+                "value": false,
+                "evidence_refs": [
+                  "r_capacity"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "budget": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_budget"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "parking": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_parking"
+                ],
+                "rationale": "고정된 가상 입력"
+              }
+            }
+          },
+          "result": {
+            "run_status": "computed",
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "case_id": "three_guests_only",
+            "score": 100,
+            "score_status": "available",
+            "coverage": 1,
+            "criterion_results": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gate_results": {
+              "capacity": "not_satisfied",
+              "budget": "satisfied",
+              "parking": "satisfied"
+            },
+            "recommendation": "blocked",
+            "unresolved": [],
+            "trace": [
+              {
+                "preflight_status": "ready",
+                "stage_id": "before_booking",
+                "cutoff_at": "2026-12-01T00:00:00+09:00",
+                "note": "구조화 맥락의 일치 확인. 자료 진위·의미·인간 승인의 검증이 아님"
+              },
+              {
+                "criterion": "price",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 45,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "location",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "space",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 30,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "gate": "capacity",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": false,
+                "result": "not_satisfied"
+              },
+              {
+                "gate": "budget",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "parking",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "aggregation": "weighted_sum",
+                "numerator": "10000/1",
+                "denominator": "100/1",
+                "coverage": "1/1",
+                "score_exact": "100/1"
+              },
+              {
+                "threshold_id": "total_min",
+                "target": "total",
+                "exact_value": "100/1",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "location_min",
+                "target": "location",
+                "exact_value": "100/1",
+                "operator": "gte",
+                "threshold": 50,
+                "met": true
+              },
+              {
+                "priority": "gate_failure",
+                "recommendation": "blocked",
+                "blocked_scopes": [
+                  "synthetic_case"
+                ]
+              }
+            ],
+            "final_authority": "human",
+            "decision_scope": "synthetic_case",
+            "blocked_scopes": [
+              "synthetic_case"
+            ],
+            "reasons": [
+              {
+                "code": "case_gate_failed",
+                "source_type": "gate",
+                "source_id": "capacity",
+                "scope": "synthetic_case",
+                "next_action": "review_case"
+              }
+            ],
+            "errors": [],
+            "decision_context": {
+              "stage_id": "before_booking",
+              "cutoff_at": "2026-12-01T00:00:00+09:00",
+              "applicability_frozen_at": "2026-11-30T00:00:00+09:00",
+              "allowed_uses": [
+                "가상 숙소 사례의 기준 동작 검토"
+              ],
+              "prohibited_transfers": [
+                "실제 숙소 선정·예약 결정 또는 다른 여행 조건으로 자동 이관"
+              ],
+              "request_stage_id": "before_booking"
+            }
+          }
+        },
+        {
+          "expectation_comparison": [
+            {
+              "target": "/score",
+              "expected": 100,
+              "actual": 100,
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/recommendation",
+              "expected": "blocked",
+              "actual": "blocked",
+              "matches_proposed_expectation": true
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Proposed oracle remains pending. Same authoring agent; no empirical validation or actual accommodation assessment."
+      ],
+      "errors": []
+    },
+    {
+      "id": "v04_parking_unknown",
+      "case_id": "parking_unknown",
+      "execution_status": "completed",
+      "verdict": "provisional_observation",
+      "performed_at": "2026-12-01T03:12:22.524Z",
+      "method": {
+        "tool": "Node.js v26.11.1",
+        "executor_version": "0.4.0",
+        "model": null,
+        "prompt": null,
+        "settings": {
+          "exact_decimal": true,
+          "comparison_to_pending_oracle": true
+        }
+      },
+      "inputs": [
+        "household_travel@0.1.0",
+        "parking_unknown"
+      ],
+      "observations": [
+        {
+          "fixture_id": "parking_unknown",
+          "input": {
+            "case_id": "parking_unknown",
+            "synthetic": true,
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "request_stage_id": "before_booking",
+            "evidence_records": [
+              {
+                "id": "r_price",
+                "synthetic": true,
+                "locator": "parking_unknown#price",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_price"
+                ],
+                "context": {
+                  "coverage_id": "price_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_location",
+                "synthetic": true,
+                "locator": "parking_unknown#location",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_location"
+                ],
+                "context": {
+                  "coverage_id": "location_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_space",
+                "synthetic": true,
+                "locator": "parking_unknown#space",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_space"
+                ],
+                "context": {
+                  "coverage_id": "space_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_capacity",
+                "synthetic": true,
+                "locator": "parking_unknown#capacity",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_capacity"
+                ],
+                "context": {
+                  "coverage_id": "capacity_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_budget",
+                "synthetic": true,
+                "locator": "parking_unknown#budget",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_budget"
+                ],
+                "context": {
+                  "coverage_id": "budget_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              }
+            ],
+            "criteria": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_price"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "mid",
+                "evidence_refs": [
+                  "r_location"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_space"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gates": {
+              "capacity": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_capacity"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "budget": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_budget"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "parking": {
+                "status": "unknown",
+                "value": null,
+                "evidence_refs": [],
+                "rationale": "해당 정보가 없다고 가정"
+              }
+            }
+          },
+          "result": {
+            "run_status": "computed",
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "case_id": "parking_unknown",
+            "score": 87.5,
+            "score_status": "available",
+            "coverage": 1,
+            "criterion_results": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "mid",
+                "utility": 50,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gate_results": {
+              "capacity": "satisfied",
+              "budget": "satisfied",
+              "parking": "unknown"
+            },
+            "recommendation": "needs_review",
+            "unresolved": [
+              "gates.parking"
+            ],
+            "trace": [
+              {
+                "preflight_status": "ready",
+                "stage_id": "before_booking",
+                "cutoff_at": "2026-12-01T00:00:00+09:00",
+                "note": "구조화 맥락의 일치 확인. 자료 진위·의미·인간 승인의 검증이 아님"
+              },
+              {
+                "criterion": "price",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 45,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "location",
+                "status": "observed",
+                "level_id": "mid",
+                "utility": 50,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "mid"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "space",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 30,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "gate": "capacity",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "budget",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "parking",
+                "scope": "synthetic_case",
+                "input_status": "unknown",
+                "expected": true,
+                "observed": null,
+                "result": "unknown"
+              },
+              {
+                "aggregation": "weighted_sum",
+                "numerator": "8750/1",
+                "denominator": "100/1",
+                "coverage": "1/1",
+                "score_exact": "175/2"
+              },
+              {
+                "threshold_id": "total_min",
+                "target": "total",
+                "exact_value": "175/2",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "location_min",
+                "target": "location",
+                "exact_value": "50/1",
+                "operator": "gte",
+                "threshold": 50,
+                "met": true
+              },
+              {
+                "priority": "unresolved",
+                "recommendation": "needs_review",
+                "blocked_scopes": []
+              }
+            ],
+            "final_authority": "human",
+            "decision_scope": "synthetic_case",
+            "blocked_scopes": [],
+            "reasons": [
+              {
+                "code": "gate_unknown",
+                "source_type": "gate",
+                "source_id": "parking",
+                "scope": "synthetic_case",
+                "next_action": "collect_evidence"
+              }
+            ],
+            "errors": [],
+            "decision_context": {
+              "stage_id": "before_booking",
+              "cutoff_at": "2026-12-01T00:00:00+09:00",
+              "applicability_frozen_at": "2026-11-30T00:00:00+09:00",
+              "allowed_uses": [
+                "가상 숙소 사례의 기준 동작 검토"
+              ],
+              "prohibited_transfers": [
+                "실제 숙소 선정·예약 결정 또는 다른 여행 조건으로 자동 이관"
+              ],
+              "request_stage_id": "before_booking"
+            }
+          }
+        },
+        {
+          "expectation_comparison": [
+            {
+              "target": "/score",
+              "expected": 87.5,
+              "actual": 87.5,
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/recommendation",
+              "expected": "needs_review",
+              "actual": "needs_review",
+              "matches_proposed_expectation": true
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Proposed oracle remains pending. Same authoring agent; no empirical validation or actual accommodation assessment."
+      ],
+      "errors": []
+    },
+    {
+      "id": "v04_low_location_high_total",
+      "case_id": "low_location_high_total",
+      "execution_status": "completed",
+      "verdict": "provisional_observation",
+      "performed_at": "2026-12-01T03:12:22.524Z",
+      "method": {
+        "tool": "Node.js v26.11.1",
+        "executor_version": "0.4.0",
+        "model": null,
+        "prompt": null,
+        "settings": {
+          "exact_decimal": true,
+          "comparison_to_pending_oracle": true
+        }
+      },
+      "inputs": [
+        "household_travel@0.1.0",
+        "low_location_high_total"
+      ],
+      "observations": [
+        {
+          "fixture_id": "low_location_high_total",
+          "input": {
+            "case_id": "low_location_high_total",
+            "synthetic": true,
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "request_stage_id": "before_booking",
+            "evidence_records": [
+              {
+                "id": "r_price",
+                "synthetic": true,
+                "locator": "low_location_high_total#price",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_price"
+                ],
+                "context": {
+                  "coverage_id": "price_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_location",
+                "synthetic": true,
+                "locator": "low_location_high_total#location",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_location"
+                ],
+                "context": {
+                  "coverage_id": "location_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_space",
+                "synthetic": true,
+                "locator": "low_location_high_total#space",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_space"
+                ],
+                "context": {
+                  "coverage_id": "space_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_capacity",
+                "synthetic": true,
+                "locator": "low_location_high_total#capacity",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_capacity"
+                ],
+                "context": {
+                  "coverage_id": "capacity_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_budget",
+                "synthetic": true,
+                "locator": "low_location_high_total#budget",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_budget"
+                ],
+                "context": {
+                  "coverage_id": "budget_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              },
+              {
+                "id": "r_parking",
+                "synthetic": true,
+                "locator": "low_location_high_total#parking",
+                "summary": "선택한 수준·조건을 가정한 합성 기록. 실제 확인 사실이 아님.",
+                "requirement_refs": [
+                  "ev_parking"
+                ],
+                "context": {
+                  "coverage_id": "parking_scope",
+                  "period_id": "trip_plan",
+                  "unit_id": "synthetic_listing",
+                  "version_id": "fixture_v1",
+                  "effective_at": "2026-12-01T00:00:00+09:00",
+                  "status": "active",
+                  "supersedes": []
+                }
+              }
+            ],
+            "criteria": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_price"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "low",
+                "evidence_refs": [
+                  "r_location"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "low"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "evidence_refs": [
+                  "r_space"
+                ],
+                "rationale": "고정된 가상 입력",
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gates": {
+              "capacity": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_capacity"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "budget": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_budget"
+                ],
+                "rationale": "고정된 가상 입력"
+              },
+              "parking": {
+                "status": "observed",
+                "value": true,
+                "evidence_refs": [
+                  "r_parking"
+                ],
+                "rationale": "고정된 가상 입력"
+              }
+            }
+          },
+          "result": {
+            "run_status": "computed",
+            "rubric_id": "household_travel",
+            "rubric_version": "0.1.0",
+            "case_id": "low_location_high_total",
+            "score": 75,
+            "score_status": "available",
+            "coverage": 1,
+            "criterion_results": {
+              "price": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "location": {
+                "status": "observed",
+                "level_id": "low",
+                "utility": 0,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "low"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              "space": {
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              }
+            },
+            "gate_results": {
+              "capacity": "satisfied",
+              "budget": "satisfied",
+              "parking": "satisfied"
+            },
+            "recommendation": "not_recommended",
+            "unresolved": [],
+            "trace": [
+              {
+                "preflight_status": "ready",
+                "stage_id": "before_booking",
+                "cutoff_at": "2026-12-01T00:00:00+09:00",
+                "note": "구조화 맥락의 일치 확인. 자료 진위·의미·인간 승인의 검증이 아님"
+              },
+              {
+                "criterion": "price",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 45,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "location",
+                "status": "observed",
+                "level_id": "low",
+                "utility": 0,
+                "weight": 25,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "low"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "criterion": "space",
+                "status": "observed",
+                "level_id": "high",
+                "utility": 100,
+                "weight": 30,
+                "excluded": false,
+                "assessment_basis": {
+                  "reason_code": "level_supported",
+                  "opportunity_status": "provided",
+                  "probe_status": "not_needed",
+                  "record_status": "complete",
+                  "anchor_refs": [
+                    "high"
+                  ],
+                  "observation_kind": "verified_support"
+                }
+              },
+              {
+                "gate": "capacity",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "budget",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "gate": "parking",
+                "scope": "synthetic_case",
+                "input_status": "observed",
+                "expected": true,
+                "observed": true,
+                "result": "satisfied"
+              },
+              {
+                "aggregation": "weighted_sum",
+                "numerator": "7500/1",
+                "denominator": "100/1",
+                "coverage": "1/1",
+                "score_exact": "75/1"
+              },
+              {
+                "threshold_id": "total_min",
+                "target": "total",
+                "exact_value": "75/1",
+                "operator": "gte",
+                "threshold": 75,
+                "met": true
+              },
+              {
+                "threshold_id": "location_min",
+                "target": "location",
+                "exact_value": "0/1",
+                "operator": "gte",
+                "threshold": 50,
+                "met": false
+              },
+              {
+                "priority": "thresholds",
+                "recommendation": "not_recommended",
+                "blocked_scopes": []
+              }
+            ],
+            "final_authority": "human",
+            "decision_scope": "synthetic_case",
+            "blocked_scopes": [],
+            "reasons": [
+              {
+                "code": "threshold_not_met",
+                "source_type": "threshold",
+                "source_id": "location_min",
+                "scope": "synthetic_case",
+                "next_action": "review_design"
+              }
+            ],
+            "errors": [],
+            "decision_context": {
+              "stage_id": "before_booking",
+              "cutoff_at": "2026-12-01T00:00:00+09:00",
+              "applicability_frozen_at": "2026-11-30T00:00:00+09:00",
+              "allowed_uses": [
+                "가상 숙소 사례의 기준 동작 검토"
+              ],
+              "prohibited_transfers": [
+                "실제 숙소 선정·예약 결정 또는 다른 여행 조건으로 자동 이관"
+              ],
+              "request_stage_id": "before_booking"
+            }
+          }
+        },
+        {
+          "expectation_comparison": [
+            {
+              "target": "/score",
+              "expected": 75,
+              "actual": 75,
+              "matches_proposed_expectation": true
+            },
+            {
+              "target": "/recommendation",
+              "expected": "not_recommended",
+              "actual": "not_recommended",
+              "matches_proposed_expectation": true
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Proposed oracle remains pending. Same authoring agent; no empirical validation or actual accommodation assessment."
+      ],
+      "errors": []
+    }
+  ]
+}

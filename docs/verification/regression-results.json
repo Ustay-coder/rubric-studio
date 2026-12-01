@@ -1,0 +1,10 @@
+{
+  "tool": "Node.js v26.11.1",
+  "core_version": "0.4.0",
+  "case_definitions": 72,
+  "ai_exploratory_not_rerun": 2,
+  "computed_snapshots": 81,
+  "matched": 81,
+  "failures": [],
+  "limit": "Comparison against historical provisional observations, not human-approved oracles or real-world validity."
+}

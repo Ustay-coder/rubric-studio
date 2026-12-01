@@ -4,7 +4,7 @@
 
 ## Quick use (English)
 
-Download the [Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.3.0/rubric-studio-v0.3.0.zip), extract it, and attach the four Markdown files to a file-enabled ChatGPT conversation. Ask it to follow `SKILL.md`, read the three named references, design a synthetic rubric, and disclose unavailable tools. This is a document-context fallback, not an installed native skill or a published plugin. In this fallback, progressive disclosure and automatic invocation are not guaranteed.
+Download the [complete Skill ZIP](https://github.com/Ustay-coder/rubric-studio/releases/download/v0.4.0/rubric-studio-v0.4.0.zip). In a file-enabled conversation that can unpack files and run Python, ask the agent to read SKILL.md, use its references, and run the bundled renderer when you choose HTML. Disclose unavailable extraction or execution. Four core documents alone support methodology but omit the standard HTML resources. This is file context, not native installation or a published plugin.
 
 OpenAI documents standalone desktop skills separately from plugins distributed to web and mobile. This repository has not published a ChatGPT plugin. See [OpenAI's skill guide](https://learn.chatgpt.com/docs/build-skills) and the routes below. Follow the [English quickstart](../quickstart.md) after confirming all four files can be read.
 
@@ -19,7 +19,7 @@ OpenAI 공식 문서는 데스크톱의 standalone Skill과 웹·데스크톱·�
 3. 다음처럼 요청한다.
 
 ```text
-첨부한 SKILL.md를 이번 작업의 Rubric Studio v0.3 지침으로 사용해줘.
+첨부한 SKILL.md를 이번 작업의 Rubric Studio v0.4 지침으로 사용해줘.
 references의 세 문서를 이름으로 대응시키고, 읽을 수 없는 파일은 먼저 알려줘.
 가상의 신규사업 8주 파일럿 평가기준을 설계하고 8차원으로 진단해줘.
 실제 기업 심사는 하지 말고, 사용 가능한 도구로 수행한 계산과 미실행을 구별해줘.
@@ -50,3 +50,8 @@ references의 세 문서를 이름으로 대응시키고, 읽을 수 없는 파�
 같은 네 파일을 `skills/rubric-studio/`에 넣은 Skill 전용 플러그인, 공식 규격의 매니페스트, 실제 설치·업데이트·제거 시험을 준비한다. 일반 공개 디렉토리 등재는 제출·검토 후 제공한다. 패키지 구조와 등록은 별도 과정이다. [OpenAI: Package your plugin](https://developers.openai.com/plugins/build/plugins).
 
 [첫 사용 흐름](../quickstart.md)과 [호환성 기록](../compatibility.md)을 함께 따른다. 파일 첨부 경로와 플러그인 경로의 결과를 같은 ‘설치 성공’으로 합산하지 않는다.
+
+
+## v0.4 편집 화면
+
+전체 ZIP에 references/html-workspace.md, assets/workspace, scripts/render_workspace.py가 포함된다. 압축 해제·파일 생성·Python 실행이 가능하면 표준 HTML을 만들어 다운로드로 전달한다. 실제 도구를 먼저 확인하며 모든 ChatGPT 계정·화면에서 미리보기·스크립트 실행을 보장하지 않는다. 생성·열람·동작 확인을 나눠 보고한다. 수정한 workspace.json을 다시 첨부해 AI 재검토를 이어간다. [Workspace guide](../workspace.md).

@@ -11,8 +11,11 @@ import subprocess
 import sys
 import tempfile
 
-FILES = ('SKILL.md', 'references/specification.md', 'references/quality-framework.md',
-         'references/testing-methodology.md', 'LICENSE')
+LEGACY_FILES = ('SKILL.md', 'references/specification.md', 'references/quality-framework.md',
+                'references/testing-methodology.md', 'LICENSE')
+FILES = LEGACY_FILES + ('references/html-workspace.md', 'assets/workspace/template.html',
+                        'assets/workspace/styles.css', 'assets/workspace/core.js',
+                        'assets/workspace/ui.js', 'scripts/render_workspace.py')
 RECEIPT = '.rubric-studio-install.json'
 PROJECT_ROOTS = {'claude': '.claude/skills', 'codex': '.agents/skills',
                  'cursor': '.cursor/skills', 'gemini': '.gemini/skills',
@@ -33,10 +36,10 @@ def digest(path):
 
 
 def source_info(source):
-    if (source / 'references').is_symlink():
-        raise InstallError('Source references folder must not be a symlink.')
     for name in FILES:
         path = source / name
+        if any((source / parent).is_symlink() for parent in path.relative_to(source).parents):
+            raise InstallError(f'Symlinked source parent: {path}')
         if not path.is_file() or path.is_symlink():
             raise InstallError(f'Missing or symlinked source file: {path}')
     text = (source / 'SKILL.md').read_text(encoding='utf-8')
@@ -70,13 +73,17 @@ def inspect_install(dest):
         if receipt.get('installer') != 'rubric-studio-setup' or receipt.get('format') != 1:
             return 'unmanaged', None
         hashes = receipt['files']
-        if set(hashes) != set(FILES) or not isinstance(receipt['skill_version'], str):
+        known = next((names for names in (FILES, LEGACY_FILES) if isinstance(hashes, dict) and set(hashes) == set(names)), None)
+        if known is None or not isinstance(receipt['skill_version'], str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', receipt['skill_version']):
+            return 'unmanaged', None
+        expected_dirs = {str(parent) for name in known for parent in Path(name).parents if str(parent) != '.'}
+        if any(not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{64}', value) for value in hashes.values()):
             return 'unmanaged', None
         paths = list(dest.rglob('*'))
         entries = {p.relative_to(dest).as_posix() for p in paths}
-        if any(p.is_symlink() for p in paths) or entries != set(FILES) | {RECEIPT, 'references'}:
+        if any(p.is_symlink() for p in paths) or entries != set(known) | {RECEIPT} | expected_dirs:
             return 'modified', receipt
-        for name in FILES:
+        for name in known:
             path = dest / name
             if path.is_symlink() or not path.is_file() or digest(path) != hashes[name]:
                 return 'modified', receipt
@@ -149,8 +156,10 @@ def main(argv=None):
     host = ALIASES.get(args.host, args.host)
     if host == 'chatgpt':
         print('chatgpt\tinstruction-only\tNo files installed.')
-        print('Attach these four Markdown files in a file-enabled ChatGPT conversation:')
-        for name in FILES[:-1]:
+        print('For the HTML workspace, provide the complete Skill ZIP in a file-enabled conversation.')
+        print('Four Markdown documents alone do not include the renderer or workspace assets.')
+        print('Complete payload:')
+        for name in FILES:
             print(source / name)
         print('This is document attachment, not a native ChatGPT installation. See docs/install/chatgpt.md.')
         return 0

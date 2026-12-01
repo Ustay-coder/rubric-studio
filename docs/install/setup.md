@@ -32,7 +32,7 @@ The project must already exist. Without `--project`, project scope uses the curr
 | copilot | `~/.copilot/skills/rubric-studio/` | `.github/skills/rubric-studio/` |
 | devin | `~/.config/devin/skills/rubric-studio/` | `.devin/skills/rubric-studio/` |
 
-These are destination paths for copies of `skills/rubric-studio/`, not places to clone the whole repository. Source and destination must be separate. Only the five canonical files and a local `.rubric-studio-install.json` receipt are installed. The receipt records hashes, host, scope, Skill version, and source commit when available; it is not a database or a record of rubric approval.
+These are destination paths for copies of `skills/rubric-studio/`, not places to clone the whole repository. Source and destination must be separate. The eleven-file Skill payload and a local `.rubric-studio-install.json` receipt are installed. The receipt records hashes, host, scope, Skill version, and source commit when available; it is not a database or a record of rubric approval.
 
 ## Inspect an installation
 
@@ -44,7 +44,7 @@ These are destination paths for copies of `skills/rubric-studio/`, not places to
 
 Status does not install anything. `current` means the managed files match this checkout; it does not mean your application has discovered or executed the Skill. `outdated` means a clean managed copy differs from the source. `modified`, `unmanaged`, and `symlink` identify content setup will preserve. `missing` means no destination exists.
 
-After setup, start or refresh your agent and verify the Skill name/version and access to all three references. Use its guide for invocation. File installation and application discovery are separate observations.
+After setup, start or refresh your agent and verify the Skill name/version and access to all references, workspace assets, and the renderer. Use its guide for invocation. File installation and application discovery are separate observations.
 
 ## Updates
 
@@ -58,8 +58,10 @@ Inspect the actual path with `--status`, preserve any local edits, and remove on
 
 ## ChatGPT and verification scope
 
-`./setup --host chatgpt` prints the paths of the four Markdown files to attach. It writes no installation and cannot register a native ChatGPT Skill or plugin.
+The ChatGPT setup option prints the complete payload and distinguishes the full-bundle HTML path from four-document methodology use. It writes no installation and cannot register a native ChatGPT Skill or plugin.
 
 The installer has local filesystem tests, including six native destination mappings, idempotency, update behavior, protection of existing content, and rollback on an injected failure. These are not application workflow tests or certification. The PowerShell wrapper has not been executed in the current macOS verification environment. Official host sources are linked in the [platform guides](README.md) and [source record](../sources.md).
 
 Maintainer check: `python3 -m unittest discover -s tests -p test_install.py -v` from the repository root.
+
+A clean receipt-managed v0.3 installation can be upgraded to v0.4. Modified or unrecognized files are preserved. Workspace output belongs in the chosen output folder, not inside the installed Skill.
